@@ -207,6 +207,26 @@ a{ -webkit-tap-highlight-color:transparent }
 @media(min-width:768px){.mobile-dropdown{display:none!important}}
 </style>
 
+<style id="luka-glass-ui">
+:root{color-scheme:dark;--glass-bg:rgba(10,25,23,.72);--glass-line:rgba(255,255,255,.13);--glass-accent:#00a884;--glass-text:#eafff8}
+html,body{min-height:100%;background:radial-gradient(ellipse at 15% 5%,rgba(0,168,132,.17),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(0,128,105,.14),transparent 38%),#071311!important;color:var(--glass-text)!important}
+body{background-attachment:fixed!important}
+.nav-glass,.nav-bar{background:rgba(5,20,18,.76)!important;border:1px solid var(--glass-line)!important;border-top:0!important;box-shadow:0 12px 36px rgba(0,0,0,.24)!important;backdrop-filter:blur(22px) saturate(155%)!important;-webkit-backdrop-filter:blur(22px) saturate(155%)!important;border-radius:0 0 18px 18px!important}
+.card,.feature-card,.hero-card,.info-card,#sidebar,.guide-step,.code-display,.input-field,.mobile-dropdown{background:rgba(255,255,255,.065)!important;border:1px solid var(--glass-line)!important;border-radius:20px!important;box-shadow:0 14px 38px rgba(0,0,0,.22)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;color:var(--glass-text)!important}
+.soft-nav-link,.btn,.btn-primary,.btn-ghost,.copy-btn,.new-btn,.type-btn-active,.social-icon,.sidebar-link{border:1px solid rgba(255,255,255,.14)!important;border-radius:11px!important;box-shadow:none!important;transition:all .2s ease!important}
+.soft-nav-link{background:rgba(255,255,255,.045)!important;color:#c4d8d2!important;font-size:10px!important;padding:8px 11px!important}
+.soft-nav-link.is-active,.soft-nav-link:hover{background:rgba(0,168,132,.16)!important;color:#55e2bd!important;border-color:rgba(0,168,132,.4)!important}
+.btn-primary,.type-btn-active,.gradient-bg{background:linear-gradient(135deg,#00a884,#087e68)!important;color:#fff!important;border-color:rgba(37,214,162,.35)!important;box-shadow:0 7px 20px rgba(0,168,132,.16)!important}
+.btn-ghost,.copy-btn,.new-btn,.social-icon,.sidebar-link{background:rgba(255,255,255,.065)!important;color:#d9f7ee!important;backdrop-filter:blur(12px)!important}
+.btn-primary:hover,.btn-ghost:hover,.copy-btn:hover,.new-btn:hover{transform:translateY(-1px)!important}
+input,textarea,select,.input-field{background:rgba(0,0,0,.24)!important;border:1px solid rgba(255,255,255,.14)!important;color:#effff9!important;border-radius:11px!important}
+input::placeholder,textarea::placeholder{color:#91aaa2!important}
+.qr-frame{background:rgba(255,255,255,.96)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important}
+.theme-btn{display:none!important}
+.mobile-dropdown{background:rgba(7,24,21,.94)!important}
+@media(max-width:640px){.card,.feature-card,.hero-card,.info-card{border-radius:17px!important}.soft-nav-link{font-size:9px!important;padding:7px 8px!important}}
+</style>
+
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;right:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
@@ -217,7 +237,6 @@ a{ -webkit-tap-highlight-color:transparent }
       <a href="/" class="flex items-center gap-3 no-underline">
         <div class="flex items-center gap-1.5">
           <img src="https://files.catbox.moe/idb53w.png" alt="Panther" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(0,168,132,0.35);" onerror="this.style.display='none'">
-          <img src="https://github.com/Lukabrand.png" alt="Guru" class="w-8 h-8 rounded-xl object-cover -ml-1.5" style="border:1.5px solid var(--bg-primary);" onerror="this.style.display='none'">
         </div>
         <div class="flex flex-col leading-none">
           <span class="text-sm font-bold" style="color:var(--text-primary)">LUKA PAIR</span>
