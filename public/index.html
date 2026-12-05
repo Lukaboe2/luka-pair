@@ -216,7 +216,14 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
     }
-  </style>
+  
+    /* Soft UI navigation buttons */
+    .soft-nav-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:13px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.35px;white-space:nowrap;color:var(--text-secondary,var(--text-gray-400));background:var(--surface,var(--bg-panel));border:1px solid rgba(255,255,255,.035);box-shadow:5px 5px 10px rgba(0,0,0,.20),-5px -5px 10px rgba(255,255,255,.055);transition:all .22s ease}
+    .soft-nav-link:hover{transform:translateY(-2px);color:var(--green-light,var(--purple,#7c3aed));}
+    .soft-nav-link.is-active{color:var(--green-light,var(--purple,#7c3aed));box-shadow:inset 4px 4px 8px rgba(0,0,0,.18),inset -4px -4px 8px rgba(255,255,255,.045);}
+    @media(max-width:767px){.soft-nav{display:none!important}}
+
+</style>
 
   <style id="dark-neumorphism-theme">
     :root {
@@ -296,16 +303,13 @@ a{ -webkit-tap-highlight-color:transparent }
         <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
         <span class="text-base font-bold gradient-text">ATASSA-MD</span>
       </a>
-      <div class="hidden md:flex items-center gap-7">
-        <a href="https://github.com/mauricegift/atassa" target="_blank" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fab fa-github text-xs"></i> Source Code</a>
-        <a href="/pair" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fas fa-link text-xs"></i> Pair Code</a>
-        <a href="/qr" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fas fa-qrcode text-xs"></i> QR Code</a>
-        <a href="https://t.me/mauricegift" target="_blank" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fab fa-telegram text-xs"></i> Support</a>
+      <div class="hidden md:flex items-center gap-3 soft-nav">
+        <a href="/" class="soft-nav-link is-active"><i class="fas fa-house"></i> HOME</a>
+        <a href="/pair" class="soft-nav-link"><i class="fas fa-link"></i> PAIR CODE</a>
+        <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
+        <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
       </div>
       <div class="flex items-center gap-3">
-        <a href="/pair" class="hidden md:inline-flex btn btn-primary py-2 px-5 text-xs">
-          <span class="icon-animated"><i class="fas fa-link"></i></span> Get Session
-        </a>
         <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/8 text-gray-500 outline-none focus:outline-none focus:ring-0" style="transition: background 0.18s ease, color 0.18s ease;">
           <i class="fas fa-bars" id="menuIcon"></i>
         </button>

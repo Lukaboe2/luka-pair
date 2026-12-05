@@ -127,7 +127,14 @@
     [data-anim].in-view { opacity:1; transform:none; }
     [data-delay="1"] { transition-delay:0.1s; }
     [data-delay="2"] { transition-delay:0.2s; }
-  </style>
+  
+    /* Soft UI navigation buttons */
+    .soft-nav-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:13px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.35px;white-space:nowrap;color:var(--text-secondary,var(--text-gray-400));background:var(--surface,var(--bg-panel));border:1px solid rgba(255,255,255,.035);box-shadow:5px 5px 10px rgba(0,0,0,.20),-5px -5px 10px rgba(255,255,255,.055);transition:all .22s ease}
+    .soft-nav-link:hover{transform:translateY(-2px);color:var(--green-light,var(--purple,#7c3aed));}
+    .soft-nav-link.is-active{color:var(--green-light,var(--purple,#7c3aed));box-shadow:inset 4px 4px 8px rgba(0,0,0,.18),inset -4px -4px 8px rgba(255,255,255,.045);}
+    @media(max-width:767px){.soft-nav{display:none!important}}
+
+</style>
 
   <style id="dark-neumorphism-theme">
     :root {
@@ -212,16 +219,13 @@ a{ -webkit-tap-highlight-color:transparent }
           <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green)">PAIR CODE</span>
         </div>
       </a>
-      <div class="hidden md:flex items-center gap-6">
-        <a href="https://github.com/koyoteh/BLACK-PANTHER" target="_blank" class="nav-link"><i class="fab fa-github text-xs"></i> Black Panther</a>
-        <a href="https://github.com/GuruhTech/ULTRA-GURU" target="_blank" class="nav-link"><i class="fab fa-github text-xs"></i> Ultra Guru</a>
-        <a href="/pair" class="nav-link" style="color:var(--green-light);"><i class="fas fa-link text-xs"></i> Pair Code</a>
-        <a href="/qr" class="nav-link"><i class="fas fa-qrcode text-xs"></i> QR Code</a>
+      <div class="hidden md:flex items-center gap-3 soft-nav">
+        <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
+        <a href="/pair" class="soft-nav-link is-active"><i class="fas fa-link"></i> PAIR CODE</a>
+        <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
+        <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
       </div>
       <div class="flex items-center gap-3">
-        <a href="/qr" class="hidden md:inline-flex btn btn-ghost py-2 px-4 text-xs">
-          <span class="icon-anim"><i class="fas fa-qrcode"></i></span> Try QR Instead
-        </a>
         <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
           <i class="fas fa-bars" id="menuIcon"></i>
         </button>
@@ -259,11 +263,23 @@ a{ -webkit-tap-highlight-color:transparent }
 
         <div class="text-center mb-8" data-anim="fade-up">
           <div class="flex justify-center mb-5">
-            <img src="https://files.catbox.moe/idb53w.png"
-              alt="LUKA-XMD Logo"
-              class="w-24 h-24 rounded-2xl object-cover"
-              style="box-shadow:0 0 24px rgba(0,168,132,0.4);border:2px solid var(--border-green);"
-              onerror="this.style.display='none'">
+            <div class="relative">
+              <div class="flex items-center gap-2">
+                <img src="https://tmpfiles.org/dl/36257265/panther_1777780194457.jpg"
+                  alt="BLACK-PANTHER"
+                  class="w-16 h-16 rounded-2xl object-cover"
+                  style="box-shadow:0 0 20px rgba(0,168,132,0.4);border:2px solid var(--border-green);"
+                  onerror="this.style.display='none'">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:var(--green);box-shadow:0 0 20px rgba(37,211,102,0.35);">
+                  <i class="fas fa-link" style="color:#fff;font-size:1.2rem;"></i>
+                </div>
+                <img src="https://github.com/GuruhTech.png"
+                  alt="ULTRA-GURU"
+                  class="w-16 h-16 rounded-2xl object-cover"
+                  style="box-shadow:0 0 20px rgba(0,168,132,0.4);border:2px solid var(--border-green);"
+                  onerror="this.style.display='none'">
+              </div>
+            </div>
           </div>
           <p class="text-xs font-semibold tracking-[0.2em] mb-1" style="color:var(--green);">// PAIR CODE LOGIN</p>
           <h1 class="text-2xl font-bold mb-1" style="color:var(--text-primary);">Connect Your WhatsApp</h1>
