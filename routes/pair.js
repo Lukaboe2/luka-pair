@@ -103,18 +103,18 @@ router.get('/', async (req, res) => {
                 try {
                     try { await Gifted.groupAcceptInvite(GC_JID); } catch (_) {}
 
-                    await delay(50000);
+                    await delay(10000); // Match QR flow: allow credentials to settle quickly
 
                     let sessionData = null;
                     let attempts = 0;
-                    while (attempts < 15 && !sessionData) {
+                    while (attempts < 10 && !sessionData) {
                         try {
                             const credsPath = path.join(sessionDir, id, "creds.json");
                             if (fs.existsSync(credsPath)) {
                                 const data = fs.readFileSync(credsPath);
                                 if (data && data.length > 100) { sessionData = data; break; }
                             }
-                            await delay(8000);
+                            await delay(2000);
                         } catch (_) { await delay(2000); }
                         attempts++;
                     }
@@ -144,7 +144,6 @@ router.get('/', async (req, res) => {
                         ];
                     }
 
-                    await delay(5000);
                     let sessionSent = false, sendAttempts = 0;
                     while (sendAttempts < 5 && !sessionSent) {
                         try {
@@ -160,7 +159,7 @@ router.get('/', async (req, res) => {
                         }
                     }
 
-                    await delay(3000);
+                    await delay(2000);
                     try { await Gifted.ws.close(); } catch (_) {}
                 } catch (sessionError) {
                     console.error(`[pair:${id}] Session processing error:`, sessionError.message);
