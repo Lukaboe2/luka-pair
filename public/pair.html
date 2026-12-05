@@ -250,6 +250,44 @@ body:not(.dark) .qr-frame{background:#fff!important}
 .theme-btn:active{transform:scale(.96)!important}
 @media(max-width:640px){.theme-btn{top:9px!important;right:12px!important;width:35px!important;height:35px!important}}
 </style>
+
+<style id="luka-final-visibility-tweaks">
+/* Centered, clearly visible theme switch */
+.theme-btn{display:flex!important;position:fixed!important;z-index:1200!important;top:72px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:42px!important;height:42px!important;border-radius:14px!important;align-items:center!important;justify-content:center!important;background:rgba(0,168,132,.20)!important;color:#00a884!important;border:1px solid rgba(0,168,132,.55)!important;box-shadow:0 8px 26px rgba(0,0,0,.22)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;font-size:18px!important}
+.theme-btn:active{transform:translateX(-50%) scale(.96)!important}
+/* Navigation: stronger contrast, larger labels and a distinct glass panel */
+.nav-glass,.nav-bar{background:rgba(5,20,18,.90)!important;border:1px solid rgba(0,168,132,.32)!important;border-top:0!important;box-shadow:0 10px 30px rgba(0,0,0,.30)!important;backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important}
+.soft-nav-link{font-size:12px!important;font-weight:850!important;letter-spacing:.55px!important;padding:10px 14px!important;color:#e0f2ed!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.20)!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important}
+.soft-nav-link.is-active,.soft-nav-link:hover{color:#62f0c5!important;background:rgba(0,168,132,.27)!important;border-color:rgba(0,220,170,.65)!important}
+#menuBtn{background:rgba(0,168,132,.20)!important;border:1px solid rgba(0,168,132,.55)!important;color:#65eac5!important;box-shadow:0 5px 16px rgba(0,0,0,.20)!important}
+.mobile-dropdown{background:rgba(5,20,18,.97)!important;border:1px solid rgba(0,168,132,.38)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+.mobile-dropdown .soft-nav-link{font-size:13px!important;min-height:44px!important;padding:11px 14px!important}
+@media(max-width:767px){.theme-btn{top:68px!important;width:39px!important;height:39px!important}.nav-glass .max-w-6xl,.nav-bar .max-w-6xl{min-height:58px!important}.soft-nav-link{font-size:12px!important}}
+body:not(.dark) .nav-glass,body:not(.dark) .nav-bar{background:rgba(235,249,245,.94)!important;border-color:rgba(0,128,105,.28)!important}
+body:not(.dark) .soft-nav-link{background:rgba(255,255,255,.78)!important;color:#164b3e!important;border-color:rgba(0,128,105,.24)!important;text-shadow:none!important}
+body:not(.dark) .soft-nav-link.is-active,body:not(.dark) .soft-nav-link:hover{background:rgba(0,168,132,.16)!important;color:#006b54!important;border-color:rgba(0,128,105,.48)!important}
+body:not(.dark) .mobile-dropdown{background:rgba(239,250,246,.98)!important;border-color:rgba(0,128,105,.28)!important}
+body:not(.dark) .mobile-dropdown .soft-nav-link{color:#164b3e!important}
+</style>
+
+
+<style id="luka-header-layout-final">
+/* Compact header: brand left, theme centered, menu right */
+nav.nav-glass,nav.nav-bar{position:sticky!important;top:0!important;z-index:1000!important;isolation:isolate!important}
+nav.nav-glass>.max-w-6xl,nav.nav-bar>.max-w-6xl{position:relative!important;min-height:62px!important;padding-left:18px!important;padding-right:18px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+nav .soft-nav{display:none!important}
+#menuBtn{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;align-items:center!important;justify-content:center!important;border-radius:12px!important;z-index:5!important}
+.theme-btn{position:absolute!important;z-index:6!important;top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;width:40px!important;height:40px!important;border-radius:13px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,168,132,.17)!important;color:#00bd91!important;border:1px solid rgba(0,168,132,.42)!important;box-shadow:0 7px 20px rgba(0,0,0,.18)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;font-size:18px!important;cursor:pointer!important}
+.theme-btn:active{transform:translate(-50%,-50%) scale(.95)!important}
+.mobile-dropdown{position:absolute!important;top:calc(100% + 8px)!important;right:16px!important;left:auto!important;width:205px!important;max-width:calc(100vw - 32px)!important;padding:10px!important;display:flex!important;flex-direction:column!important;gap:8px!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(-7px)!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important;border-radius:16px!important;background:rgba(5,22,19,.94)!important;border:1px solid rgba(0,168,132,.30)!important;box-shadow:0 18px 42px rgba(0,0,0,.32)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+.mobile-dropdown.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0)!important}
+.mobile-dropdown .soft-nav-link{display:flex!important;width:100%!important;min-height:42px!important;box-sizing:border-box!important;justify-content:flex-start!important;padding:10px 13px!important;font-size:12px!important;border-radius:10px!important}
+body:not(.dark) .mobile-dropdown{background:rgba(245,253,250,.97)!important;border-color:rgba(0,128,105,.24)!important}
+body:not(.dark) .mobile-dropdown .soft-nav-link{color:#164b3e!important}
+@media(min-width:768px){.mobile-dropdown{display:flex!important}}
+@media(max-width:420px){nav.nav-glass>.max-w-6xl,nav.nav-bar>.max-w-6xl{padding-left:13px!important;padding-right:13px!important}.theme-btn{width:37px!important;height:37px!important}#menuBtn{width:37px!important;height:37px!important;flex-basis:37px!important}}
+</style>
+
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
@@ -266,14 +304,14 @@ body:not(.dark) .qr-frame{background:#fff!important}
           <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green)">PAIR CODE</span>
         </div>
       </a>
-      <div class="hidden md:flex items-center gap-3 soft-nav">
+      <div class="hidden soft-nav">
         <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
         <a href="/pair" class="soft-nav-link is-active"><i class="fas fa-link"></i> PAIR CODE</a>
         <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
         <a href="https://github.com/Lukabrand/LUKA-XMD" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
       </div>
       <div class="flex items-center gap-3">
-        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
+        <button id="menuBtn" class="w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
           <i class="fas fa-bars" id="menuIcon"></i>
         </button>
       </div>
@@ -603,7 +641,7 @@ body:not(.dark) .qr-frame{background:#fff!important}
   </script>
 
 <script id="luka-theme-toggle">
-(()=>{const key='luka-qr-theme';let saved='dark';try{saved=localStorage.getItem(key)||'dark'}catch(e){}document.body.classList.toggle('dark',saved==='dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';b.setAttribute('aria-label','Toggle light and dark mode');const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});document.body.appendChild(b)})();
+(()=>{const key='luka-qr-theme';let saved='dark';try{saved=localStorage.getItem(key)||'dark'}catch(e){}document.body.classList.toggle('dark',saved==='dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';b.setAttribute('aria-label','Toggle light and dark mode');const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});(document.querySelector('nav.nav-glass,nav.nav-bar')||document.body).appendChild(b)})();
 </script>
 
 </body>
