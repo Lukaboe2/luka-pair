@@ -214,40 +214,7 @@ a{ -webkit-tap-highlight-color:transparent }
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
   <div class="blob" style="width:300px;height:300px;bottom:10%;right:-60px;background:rgba(0,128,105,0.07);animation:floaty 20s ease-in-out 5s infinite;"></div>
-
-  <nav class="nav-bar sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 no-underline">
-        <div class="flex items-center gap-1.5">
-          <img src="https://tmpfiles.org/dl/36257265/panther_1777780194457.jpg" alt="Panther" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(0,168,132,0.35);" onerror="this.style.display='none'">
-          <img src="https://github.com/GuruhTech.png" alt="Guru" class="w-8 h-8 rounded-xl object-cover -ml-1.5" style="border:1.5px solid var(--bg-primary);" onerror="this.style.display='none'">
-        </div>
-        <div class="flex flex-col leading-none">
-          <span class="text-sm font-bold" style="color:var(--text-primary)">PANTHER X ULTRA PAIR</span>
-          <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green)">PAIR CODE</span>
-        </div>
-      </a>
-      <div class="hidden md:flex items-center gap-3 soft-nav">
-        <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
-        <a href="/pair" class="soft-nav-link is-active"><i class="fas fa-link"></i> PAIR CODE</a>
-        <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
-        <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
-          <i class="fas fa-bars" id="menuIcon"></i>
-        </button>
-      </div>
-    </div>
-  <div id="mobileMenu" class="mobile-dropdown md:hidden" aria-hidden="true">
-  <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
-  <a href="/pair" class="soft-nav-link is-active"><i class="fas fa-link"></i> PAIR CODE</a>
-  <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
-  <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
-</div>
-  </nav>
-
-  <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
+<div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 flex flex-col pt-5 pb-8 transform -translate-x-full rounded-r-2xl" style="background:var(--bg-secondary);border-right:1px solid var(--border);">
     <div class="flex items-center justify-between px-5 mb-6">
       <div class="flex items-center gap-2">
@@ -473,15 +440,7 @@ a{ -webkit-tap-highlight-color:transparent }
 
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
-    const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
-    const menuIcon = document.getElementById('menuIcon');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function closeSidebar() { mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); menuIcon.className='fas fa-bars'; }
-    function openSidebar() { mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); menuIcon.className='fas fa-times'; }
-    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.contains('open') ? closeSidebar() : openSidebar(); menuBtn.blur(); });
-    mobileMenu.addEventListener('click', e => { if(e.target.closest('a')) closeSidebar(); });
-    document.addEventListener('click', e => { if(!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) closeSidebar(); });
 
     const obs = new IntersectionObserver(entries => { entries.forEach(e => e.isIntersecting ? e.target.classList.add('in-view') : e.target.classList.remove('in-view')); }, { threshold: 0.1 });
     document.querySelectorAll('[data-anim]').forEach(el => obs.observe(el));

@@ -304,34 +304,7 @@ a{ -webkit-tap-highlight-color:transparent }
   <div class="blob w-[420px] h-[420px] bg-purple-800/20 top-[-100px] left-[-80px]" style="animation: blobFloat 12s ease-in-out infinite;"></div>
   <div class="blob w-[360px] h-[360px] bg-violet-600/12 bottom-[5%] right-[-80px]" style="animation: blobFloat 16s ease-in-out 4s infinite;"></div>
   <div class="blob w-[280px] h-[280px] bg-indigo-700/10 top-[40%] left-[60%]" style="animation: blobFloat 20s ease-in-out 8s infinite;"></div>
-
-  <nav class="nav-glass sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-5 h-12 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 no-underline group">
-        <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
-        <span class="text-base font-bold gradient-text">ATASSA-MD</span>
-      </a>
-      <div class="hidden md:flex items-center gap-3 soft-nav">
-        <a href="/" class="soft-nav-link is-active"><i class="fas fa-house"></i> HOME</a>
-        <a href="/pair" class="soft-nav-link"><i class="fas fa-link"></i> PAIR CODE</a>
-        <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
-        <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/8 text-gray-500 outline-none focus:outline-none focus:ring-0" style="transition: background 0.18s ease, color 0.18s ease;">
-          <i class="fas fa-bars" id="menuIcon"></i>
-        </button>
-      </div>
-    </div>
-  <div id="mobileMenu" class="mobile-dropdown md:hidden" aria-hidden="true">
-  <a href="/" class="soft-nav-link is-active"><i class="fas fa-house"></i> HOME</a>
-  <a href="/pair" class="soft-nav-link"><i class="fas fa-link"></i> PAIR CODE</a>
-  <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
-  <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
-</div>
-  </nav>
-
-  <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
+<div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 bg-[#0a0a14] border-r border-white/6 flex flex-col pt-5 pb-8 transform -translate-x-full rounded-r-3xl">
     <div class="flex items-center justify-between px-5 mb-6">
       <a href="/" class="flex items-center gap-2.5 no-underline">
@@ -512,16 +485,8 @@ a{ -webkit-tap-highlight-color:transparent }
 
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
-    const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
-    const menuIcon = document.getElementById('menuIcon');
 
-    const mobileMenu = document.getElementById('mobileMenu');
-    function closeSidebar() { mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); menuIcon.className='fas fa-bars'; }
-    function openSidebar() { mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); menuIcon.className='fas fa-times'; }
-    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.contains('open') ? closeSidebar() : openSidebar(); menuBtn.blur(); });
-    mobileMenu.addEventListener('click', e => { if(e.target.closest('a')) closeSidebar(); });
-    document.addEventListener('click', e => { if(!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) closeSidebar(); });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
