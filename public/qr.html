@@ -227,6 +227,26 @@ input::placeholder,textarea::placeholder{color:#91aaa2!important}
 @media(max-width:640px){.card,.feature-card,.hero-card,.info-card{border-radius:17px!important}.soft-nav-link{font-size:9px!important;padding:7px 8px!important}}
 </style>
 
+<style id="luka-working-theme-modes">
+/* Shared Glass UI light/dark themes */
+:root{color-scheme:dark;--theme-bg:#071311;--theme-text:#eafff8;--theme-muted:#a4bbb3;--theme-card:rgba(255,255,255,.065);--theme-nav:rgba(5,20,18,.78);--theme-line:rgba(255,255,255,.14);--theme-input:rgba(0,0,0,.24);--theme-accent:#00a884}
+body.dark{color-scheme:dark;--theme-bg:#071311;--theme-text:#eafff8;--theme-muted:#a4bbb3;--theme-card:rgba(255,255,255,.065);--theme-nav:rgba(5,20,18,.78);--theme-line:rgba(255,255,255,.14);--theme-input:rgba(0,0,0,.24);--theme-accent:#00a884}
+html,body{background-color:var(--theme-bg)!important;color:var(--theme-text)!important}
+body:not(.dark){color-scheme:light;--theme-bg:#eaf3f1;--theme-text:#18332d;--theme-muted:#617a73;--theme-card:rgba(255,255,255,.66);--theme-nav:rgba(255,255,255,.72);--theme-line:rgba(20,95,78,.16);--theme-input:rgba(255,255,255,.72);--theme-accent:#008f70;background-image:radial-gradient(ellipse at 15% 5%,rgba(0,168,132,.13),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(0,128,105,.10),transparent 38%)!important}
+body:not(.dark) .nav-glass,body:not(.dark) .nav-bar{background:var(--theme-nav)!important;border-color:var(--theme-line)!important}
+body:not(.dark) .card,body:not(.dark) .feature-card,body:not(.dark) .hero-card,body:not(.dark) .info-card,body:not(.dark) #sidebar,body:not(.dark) .guide-step,body:not(.dark) .code-display,body:not(.dark) .input-field,body:not(.dark) .mobile-dropdown{background:var(--theme-card)!important;border:1px solid var(--theme-line)!important;color:var(--theme-text)!important;box-shadow:0 14px 38px rgba(24,65,55,.09)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important}
+body:not(.dark) h1,body:not(.dark) h2,body:not(.dark) h3,body:not(.dark) h4,body:not(.dark) .text-white,body:not(.dark) [style*="color:var(--text-primary)"],body:not(.dark) [style*="color:var(--text-secondary)"]{color:var(--theme-text)!important}
+body:not(.dark) p,body:not(.dark) .text-gray-400,body:not(.dark) .text-gray-500,body:not(.dark) .text-gray-600{color:var(--theme-muted)!important}
+body:not(.dark) input,body:not(.dark) textarea,body:not(.dark) select,body:not(.dark) .input-field{background:var(--theme-input)!important;color:var(--theme-text)!important;border:1px solid var(--theme-line)!important}
+body:not(.dark) input::placeholder,body:not(.dark) textarea::placeholder{color:var(--theme-muted)!important}
+body:not(.dark) .soft-nav-link,body:not(.dark) .btn-ghost,body:not(.dark) .copy-btn,body:not(.dark) .new-btn,body:not(.dark) .social-icon,body:not(.dark) .sidebar-link{background:rgba(255,255,255,.48)!important;color:#28584b!important;border-color:var(--theme-line)!important}
+body:not(.dark) .btn-primary,body:not(.dark) .type-btn-active,body:not(.dark) .gradient-bg{background:linear-gradient(135deg,#00a884,#087e68)!important;color:#fff!important}
+body:not(.dark) .gradient-text{background:linear-gradient(135deg,#007e63,#00a884)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body:not(.dark) .qr-frame{background:#fff!important}
+.theme-btn{display:flex!important;position:fixed!important;z-index:1100!important;top:12px!important;right:16px!important;left:auto!important;transform:none!important;width:38px!important;height:38px!important;border-radius:12px!important;border:1px solid var(--theme-line)!important;background:var(--theme-card)!important;color:var(--theme-text)!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;font-size:17px!important;cursor:pointer!important}
+.theme-btn:active{transform:scale(.96)!important}
+@media(max-width:640px){.theme-btn{top:9px!important;right:12px!important;width:35px!important;height:35px!important}}
+</style>
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;right:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
@@ -501,7 +521,7 @@ input::placeholder,textarea::placeholder{color:#91aaa2!important}
   </script>
 
 <script id="luka-theme-toggle">
-(()=>{const key='luka-qr-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}if(saved==='dark')document.body.classList.add('dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});document.body.appendChild(b)})();
+(()=>{const key='luka-qr-theme';let saved='dark';try{saved=localStorage.getItem(key)||'dark'}catch(e){}document.body.classList.toggle('dark',saved==='dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';b.setAttribute('aria-label','Toggle light and dark mode');const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});document.body.appendChild(b)})();
 </script>
 
 </body>
