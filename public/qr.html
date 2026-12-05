@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>PANTHER X ULTRA PAIR | QR Code Login</title>
-  <meta name="theme-color" content="#00a884">
+  <meta name="theme-color" content="#20242b">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -125,6 +125,50 @@
     [data-delay="1"] { transition-delay:0.1s; }
     [data-delay="2"] { transition-delay:0.2s; }
   </style>
+
+  <style id="dark-neumorphism-theme">
+    :root {
+      --bg-primary:#20242b; --bg-secondary:#20242b; --bg-panel:#20242b;
+      --bg:#20242b; --surface:#20242b;
+      --green:#9b6cff; --green-light:#b18cff; --green-dark:#7c3aed;
+      --purple:#9b6cff; --purple-light:#b18cff;
+      --text-primary:#f1f3f6; --text-secondary:#9299a6;
+      --text:#f1f3f6; --muted:#9299a6;
+      --border:rgba(155,108,255,.16); --border-green:rgba(155,108,255,.28);
+      --shadow-dark:#15181d; --shadow-light:#2b3038;
+    }
+    html,body { background:#20242b !important; color:#f1f3f6; }
+    body { background:var(--bg-primary) !important; }
+    body::before { opacity:.16; }
+    .blob { display:none !important; }
+    .nav-glass,.nav-bar { background:#20242b !important; border:0 !important; box-shadow:6px 6px 14px #15181d,-6px -6px 14px #2b3038 !important; backdrop-filter:none !important; }
+    .card,.feature-card,#sidebar,.guide-step,.input-field,.code-display,
+    .qr-frame,.social-icon,.sidebar-link,.nav-bar button,.nav-glass button {
+      border-color:rgba(155,108,255,.12) !important;
+    }
+    .card,.feature-card { background:#20242b !important; border:0 !important; border-radius:22px !important; box-shadow:10px 10px 22px #15181d,-10px -10px 22px #2b3038 !important; }
+    .feature-card:hover { transform:translateY(-4px); box-shadow:12px 12px 25px #15181d,-12px -12px 25px #2b3038 !important; }
+    .btn,.btn-primary,.btn-ghost,.copy-btn,.new-btn,.type-btn-active,.social-icon,
+    .guide-num,.card-icon,.back-btn {
+      border:0 !important; border-radius:14px !important;
+    }
+    .btn-primary,.type-btn-active,.guide-num { background:#7c3aed !important; color:#fff !important; box-shadow:5px 5px 12px #15181d,-4px -4px 10px #2b3038 !important; }
+    .btn-ghost,.copy-btn,.new-btn,.social-icon,.sidebar-link { background:#20242b !important; color:#b18cff !important; box-shadow:5px 5px 12px #15181d,-5px -5px 12px #2b3038 !important; }
+    .input-field { background:#20242b !important; color:#f1f3f6 !important; border:0 !important; border-radius:14px !important; box-shadow:inset 5px 5px 10px #15181d,inset -5px -5px 10px #2b3038 !important; }
+    .input-field:focus { border:1px solid #9b6cff !important; box-shadow:inset 4px 4px 8px #15181d,inset -4px -4px 8px #2b3038,0 0 0 2px rgba(155,108,255,.12) !important; }
+    .guide-step { background:#20242b !important; border:0 !important; border-radius:14px !important; box-shadow:inset 4px 4px 9px #15181d,inset -4px -4px 9px #2b3038 !important; }
+    .card-icon { background:#20242b !important; box-shadow:5px 5px 10px #15181d,-5px -5px 10px #2b3038 !important; }
+    .nav-link:hover,.sidebar-link:hover,.footer-link:hover { color:#b18cff !important; }
+    .gradient-text { background:linear-gradient(135deg,#d8c5ff,#9b6cff,#7c3aed) !important; -webkit-background-clip:text !important; background-clip:text !important; }
+    .gradient-bg { background:#7c3aed !important; }
+    .badge-pill { background:#20242b !important; border:0 !important; color:#b18cff !important; box-shadow:inset 3px 3px 7px #15181d,inset -3px -3px 7px #2b3038 !important; }
+    .divider,.divider-line { background:linear-gradient(90deg,transparent,rgba(155,108,255,.2),transparent) !important; }
+    #sidebar { background:#20242b !important; box-shadow:8px 0 20px #15181d !important; }
+    #sidebarOverlay { background:rgba(0,0,0,.68) !important; }
+    a { -webkit-tap-highlight-color:transparent; }
+    @media(max-width:640px) { .card,.feature-card { border-radius:18px !important; } }
+  </style>
+
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;right:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
