@@ -172,6 +172,29 @@
     @media(max-width:640px) { .card,.feature-card { border-radius:18px !important; } }
   </style>
 
+
+<style id="luka-soft-neomorphism">
+:root{--bg:#eef1f5;--surface:#eef1f5;--text:#292d36;--muted:#7b8190;--purple:#7c3aed;--purple-dark:#6424d8;--shadow-dark:#d0d4da;--shadow-light:#fff;--qr-bg:#fff;--bg-primary:#eef1f5;--bg-secondary:#eef1f5;--bg-panel:#eef1f5;--green:#7c3aed;--green-light:#8b5cf6;--green-dark:#6424d8;--text-primary:#292d36;--text-secondary:#7b8190;--border:rgba(123,129,144,.12);--border-green:rgba(124,58,237,.25)}
+body.dark{--bg:#20242b;--surface:#20242b;--text:#f1f3f6;--muted:#9299a6;--purple:#9b6cff;--purple-dark:#b18cff;--shadow-dark:#15181d;--shadow-light:#2b3038;--qr-bg:#fff;--bg-primary:#20242b;--bg-secondary:#20242b;--bg-panel:#20242b;--green:#9b6cff;--green-light:#b18cff;--green-dark:#7c3aed;--text-primary:#f1f3f6;--text-secondary:#9299a6;--border:rgba(146,153,166,.12);--border-green:rgba(155,108,255,.28)}
+html,body{background:var(--bg)!important;color:var(--text)!important;transition:background .3s,color .3s}body{font-family:Inter,Arial,sans-serif!important}body:before{opacity:.12;pointer-events:none} .blob{opacity:.10!important;filter:blur(100px)!important}
+.nav-bar,.nav-glass{background:var(--surface)!important;border:0!important;box-shadow:6px 6px 14px var(--shadow-dark),-6px -6px 14px var(--shadow-light)!important;backdrop-filter:none!important}
+.card,.feature-card,.hero-card,.info-card,.bg-white\/\[0\.03\],#sidebar{background:var(--surface)!important;border:0!important;border-radius:22px!important;box-shadow:10px 10px 22px var(--shadow-dark),-10px -10px 22px var(--shadow-light)!important;color:var(--text)!important}
+#sidebar{border-radius:0 22px 22px 0!important} .nav-link,.sidebar-link{color:var(--muted)!important} .nav-link:hover,.sidebar-link:hover{color:var(--purple)!important;background:transparent!important;border-color:transparent!important}
+.btn,.btn-primary,.btn-ghost,button:not(.theme-btn){background:var(--surface)!important;color:var(--purple)!important;border:0!important;border-radius:16px!important;box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light)!important;transition:all .2s ease!important}
+.btn-primary:hover,.btn-ghost:hover,.btn:hover,button:not(.theme-btn):hover{transform:translateY(-2px);color:var(--purple-dark)!important}
+.btn:active,button:active{box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light)!important;transform:translateY(1px)!important}
+input,select,textarea{background:var(--surface)!important;color:var(--text)!important;border:0!important;border-radius:14px!important;box-shadow:inset 5px 5px 10px var(--shadow-dark),inset -5px -5px 10px var(--shadow-light)!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important}h1,h2,h3,h4,.text-white,.gradient-text{color:var(--text)!important;background:none!important;-webkit-text-fill-color:currentColor!important}p,.text-gray-400,.text-gray-500,.text-gray-600{color:var(--muted)!important}
+.badge-pill,.status,.status-badge{background:var(--surface)!important;color:var(--purple)!important;border:0!important;box-shadow:5px 5px 11px var(--shadow-dark),-5px -5px 11px var(--shadow-light)!important}
+.card-icon{background:var(--surface)!important;color:var(--purple)!important;box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light)!important}
+.divider,.divider-line{background:linear-gradient(90deg,transparent,var(--shadow-dark),transparent)!important}
+.theme-btn{position:fixed;z-index:1000;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--purple);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:6px 6px 12px var(--shadow-dark),-6px -6px 12px var(--shadow-light);transition:all .2s}
+.theme-btn:active{box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light)}
+a{ -webkit-tap-highlight-color:transparent }
+@media(max-width:640px){.card,.feature-card{border-radius:20px!important}.theme-btn{top:12px;right:12px;width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
@@ -530,5 +553,10 @@
       document.getElementById('fallbackBanner').classList.add('hidden');
     });
   </script>
+
+<script id="luka-theme-toggle">
+(()=>{const key='luka-qr-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}if(saved==='dark')document.body.classList.add('dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});document.body.appendChild(b)})();
+</script>
+
 </body>
 </html>
