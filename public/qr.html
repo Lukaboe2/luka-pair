@@ -207,45 +207,42 @@ a{ -webkit-tap-highlight-color:transparent }
 @media(min-width:768px){.mobile-dropdown{display:none!important}}
 </style>
 
-
-<style id="panther-header-layout">
-.panther-header{position:sticky!important;top:0;z-index:100!important;width:100%;background:#20242b!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.06)!important;box-shadow:6px 6px 14px #15181d,-6px -6px 14px #2b3038!important;backdrop-filter:none!important}
-.panther-header-inner{height:76px;max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;position:relative}
-.panther-brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none!important;justify-self:start}
-.panther-brand img{width:48px;height:48px;object-fit:cover;border-radius:17px;background:#08090b;flex:none}
-.panther-brand-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
-.panther-brand-copy strong{font-size:19px;line-height:1.1;font-weight:800;letter-spacing:.1px;color:#f0f2f6;white-space:nowrap}
-.panther-brand-copy small{font-size:11px;letter-spacing:2px;font-weight:800;color:#929baa}
-.panther-header .theme-btn{position:static!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;justify-self:center;width:56px;height:56px;border:0;border-radius:20px;background:#20242b;color:#ffb000;font-size:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:6px 6px 13px #15181d,-6px -6px 13px #2b3038;z-index:2}
-.panther-header .theme-btn:active{transform:scale(.96)!important;box-shadow:inset 4px 4px 8px #15181d,inset -4px -4px 8px #2b3038!important}
-.panther-menu-btn{justify-self:end;width:56px;height:56px;border:0;border-radius:20px;background:#20242b;color:#b18cff;font-size:25px;display:flex;align-items:center;justify-content:center;box-shadow:6px 6px 13px #15181d,-6px -6px 13px #2b3038;cursor:pointer}
-.panther-menu-btn:active{box-shadow:inset 4px 4px 8px #15181d,inset -4px -4px 8px #2b3038}
-.panther-header .mobile-dropdown{position:absolute;top:calc(100% + 10px);right:18px;width:205px;padding:12px;border-radius:22px;background:#20242b;box-shadow:10px 10px 22px #15181d,-7px -7px 16px #2b3038;display:flex;flex-direction:column;gap:11px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:all .2s ease}
-.panther-header .mobile-dropdown.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
-.panther-header .mobile-dropdown .soft-nav-link{width:100%;min-height:50px;box-sizing:border-box;font-size:13px;padding:13px 15px;border-radius:16px;justify-content:flex-start}
-@media(max-width:480px){.panther-header-inner{height:76px;padding:0 20px;grid-template-columns:minmax(0,1fr) 48px 48px;column-gap:12px}.panther-brand{gap:11px}.panther-brand img{width:48px;height:48px;border-radius:16px}.panther-brand-copy strong{font-size:17px}.panther-brand-copy small{font-size:10px;letter-spacing:1.8px}.panther-header .theme-btn,.panther-menu-btn{width:48px;height:56px;border-radius:19px;font-size:24px}}
-@media(max-width:360px){.panther-brand-copy strong{font-size:14px}.panther-brand img{width:42px;height:42px}}
-</style>
-
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;right:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
   <div class="blob" style="width:300px;height:300px;bottom:10%;left:-60px;background:rgba(0,128,105,0.07);animation:floaty 20s ease-in-out 5s infinite;"></div>
 
-  <nav class="nav-glass panther-header">
-  <div class="panther-header-inner">
-    <a href="/" class="panther-brand">
-      <img src="https://files.catbox.moe/idb53w.png" alt="PANTHER X ULTRA PAIR" onerror="this.src='https://tmpfiles.org/dl/36257265/panther_1777780194457.jpg'">
-      <span class="panther-brand-copy"><strong>PANTHER X ULTRA PAIR</strong><small>WHATSAPP BOT</small></span>
-    </a>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">☀️</button>
-    <button id="menuBtn" class="panther-menu-btn" type="button" aria-label="Open menu"><i class="fas fa-bars" id="menuIcon"></i></button>
-  </div>
-  <div id="mobileMenu" class="mobile-dropdown" aria-hidden="true"><a href="/" class="soft-nav-link "><i class="fas fa-house"></i> HOME</a>
-<a href="/pair" class="soft-nav-link "><i class="fas fa-link"></i> PAIR CODE</a>
-<a href="/qr" class="soft-nav-link is-active"><i class="fas fa-qrcode"></i> QR CODE</a>
-<a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a></div>
-</nav>
+  <nav class="nav-bar sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 no-underline">
+        <div class="flex items-center gap-1.5">
+          <img src="https://tmpfiles.org/dl/36257265/panther_1777780194457.jpg" alt="Panther" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(0,168,132,0.35);" onerror="this.style.display='none'">
+          <img src="https://github.com/GuruhTech.png" alt="Guru" class="w-8 h-8 rounded-xl object-cover -ml-1.5" style="border:1.5px solid var(--bg-primary);" onerror="this.style.display='none'">
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-sm font-bold" style="color:var(--text-primary)">PANTHER X ULTRA PAIR</span>
+          <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green)">QR CODE</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-3 soft-nav">
+        <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
+        <a href="/pair" class="soft-nav-link"><i class="fas fa-link"></i> PAIR CODE</a>
+        <a href="/qr" class="soft-nav-link is-active"><i class="fas fa-qrcode"></i> QR CODE</a>
+        <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
+          <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  <div id="mobileMenu" class="mobile-dropdown md:hidden" aria-hidden="true">
+  <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
+  <a href="/pair" class="soft-nav-link"><i class="fas fa-link"></i> PAIR CODE</a>
+  <a href="/qr" class="soft-nav-link is-active"><i class="fas fa-qrcode"></i> QR CODE</a>
+  <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
+</div>
+  </nav>
 
   <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 flex flex-col pt-5 pb-8 transform -translate-x-full rounded-r-2xl" style="background:var(--bg-secondary);border-right:1px solid var(--border);">
@@ -497,7 +494,7 @@ a{ -webkit-tap-highlight-color:transparent }
   </script>
 
 <script id="luka-theme-toggle">
-(()=>{const key='luka-qr-theme',b=document.getElementById('themeBtn');let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}if(saved==='dark')document.body.classList.add('dark');const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()})})();
+(()=>{const key='luka-qr-theme';let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}if(saved==='dark')document.body.classList.add('dark');const b=document.createElement('button');b.type='button';b.className='theme-btn';b.id='themeBtn';b.setAttribute('aria-label','Toggle theme');b.title='Toggle light/dark mode';const paint=()=>b.textContent=document.body.classList.contains('dark')?'☀️':'🌙';paint();b.addEventListener('click',()=>{document.body.classList.toggle('dark');const mode=document.body.classList.contains('dark')?'dark':'light';try{localStorage.setItem(key,mode)}catch(e){}paint()});document.body.appendChild(b)})();
 </script>
 
 </body>
