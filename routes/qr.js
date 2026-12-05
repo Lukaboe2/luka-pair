@@ -62,7 +62,7 @@ router.get('/session', async (req, res) => {
                             <html lang="en">
                             <head>
                                 <meta charset="UTF-8">
-                                <title>ATASSA-MD | QR CODE</title>
+                                <title>LUKA-XMD | QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <meta name="theme-color" content="#20242b">
                                 <style>
@@ -95,7 +95,7 @@ router.get('/session', async (req, res) => {
                                     <div class="brand">AM</div>
                                     ${(sessionType === 'short' && !isConfigured()) ? `
                                     <div class="info-box"><span class="info-icon">ℹ️</span><p class="info-text">Session store is not configured &mdash; automatically switched to <strong>Long session</strong>.</p></div>` : ''}
-                                    <h1>ATASSA QR CODE</h1>
+                                    <h1>LUKA-XMD QR CODE</h1>
                                     <div class="subtitle">Scan this QR code with your phone to connect</div>
                                     <div class="status"><span class="status-dot"></span>Waiting for scan</div>
                                     <div class="qr-container"><div class="qr-code pulse"><img src="${qrImage}" alt="QR Code"/></div></div>
