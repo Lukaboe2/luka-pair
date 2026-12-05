@@ -204,6 +204,12 @@ a{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="mobile-dropdown-menu">
+@media(max-width:767px){nav.nav-glass,nav.nav-bar{position:sticky;z-index:100!important}.mobile-dropdown{position:absolute;top:100%;right:16px;width:190px;padding:12px;border-radius:24px;background:var(--surface,var(--bg-panel,#20242b));box-shadow:10px 10px 22px var(--shadow-dark,#15181d),-7px -7px 16px var(--shadow-light,#2b3038);display:flex;flex-direction:column;gap:12px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}.mobile-dropdown.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(10px)}.mobile-dropdown .soft-nav-link{width:100%;min-height:54px;box-sizing:border-box;font-size:14px;padding:14px 16px;border-radius:20px;justify-content:flex-start}.mobile-dropdown .soft-nav-link.is-active{color:var(--purple,#9b6cff)}}
+@media(min-width:768px){.mobile-dropdown{display:none!important}}
+</style>
+
 </head>
 <body>
   <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(0,168,132,0.1);animation:floaty 16s ease-in-out infinite;"></div>
@@ -233,6 +239,12 @@ a{ -webkit-tap-highlight-color:transparent }
         </button>
       </div>
     </div>
+  <div id="mobileMenu" class="mobile-dropdown md:hidden" aria-hidden="true">
+  <a href="/" class="soft-nav-link"><i class="fas fa-house"></i> HOME</a>
+  <a href="/pair" class="soft-nav-link is-active"><i class="fas fa-link"></i> PAIR CODE</a>
+  <a href="/qr" class="soft-nav-link"><i class="fas fa-qrcode"></i> QR CODE</a>
+  <a href="https://github.com/Lucvoice/LUKA-AI" target="_blank" rel="noopener noreferrer" class="soft-nav-link"><i class="fab fa-github"></i> GITHUB</a>
+</div>
   </nav>
 
   <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
@@ -464,11 +476,12 @@ a{ -webkit-tap-highlight-color:transparent }
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
     const menuIcon = document.getElementById('menuIcon');
-    function openSidebar() { sidebar.style.transform='translateX(0)'; overlay.style.opacity='1'; overlay.style.pointerEvents='auto'; menuIcon.className='fas fa-times'; document.body.style.overflow='hidden'; }
-    function closeSidebar() { sidebar.style.transform='translateX(-100%)'; overlay.style.opacity='0'; overlay.style.pointerEvents='none'; menuIcon.className='fas fa-bars'; document.body.style.overflow=''; }
-    menuBtn.addEventListener('click', () => { sidebar.style.transform==='translateX(0)' ? closeSidebar() : openSidebar(); });
-    closeBtn.addEventListener('click', closeSidebar);
-    overlay.addEventListener('click', closeSidebar);
+    const mobileMenu = document.getElementById('mobileMenu');
+    function closeSidebar() { mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); menuIcon.className='fas fa-bars'; }
+    function openSidebar() { mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); menuIcon.className='fas fa-times'; }
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.contains('open') ? closeSidebar() : openSidebar(); menuBtn.blur(); });
+    mobileMenu.addEventListener('click', e => { if(e.target.closest('a')) closeSidebar(); });
+    document.addEventListener('click', e => { if(!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) closeSidebar(); });
 
     const obs = new IntersectionObserver(entries => { entries.forEach(e => e.isIntersecting ? e.target.classList.add('in-view') : e.target.classList.remove('in-view')); }, { threshold: 0.1 });
     document.querySelectorAll('[data-anim]').forEach(el => obs.observe(el));
