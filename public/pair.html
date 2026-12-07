@@ -207,7 +207,27 @@
       object-fit: cover;
       border: 2px solid #d8b4fe;
     }
-  </style>
+  
+    .nav-logo-ring {
+      width: 42px;
+      height: 42px;
+      padding: 3px;
+      border: 2px solid #a855f7;
+      border-radius: 50%;
+      display: inline-flex;
+      flex: 0 0 42px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.14), 0 0 16px rgba(168,85,247,0.38);
+    }
+    .nav-logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #d8b4fe;
+    }
+</style>
 </head>
 <body>
   <div class="blob w-96 h-96 bg-purple-800/18 top-[-80px] left-[-80px]" style="animation:blobFloat 14s ease-in-out infinite;"></div>
@@ -216,7 +236,7 @@
   <nav class="nav-glass sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-12 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline">
-        <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
+        <span class="nav-logo-ring"><img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'"></span>
         <span class="text-base font-bold gradient-text">ATASSA-MD</span>
       </a>
       <div class="hidden md:flex items-center gap-7">

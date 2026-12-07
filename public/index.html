@@ -236,7 +236,27 @@
       object-fit: cover;
       border: 2px solid #d8b4fe;
     }
-  </style>
+  
+    .nav-logo-ring {
+      width: 42px;
+      height: 42px;
+      padding: 3px;
+      border: 2px solid #a855f7;
+      border-radius: 50%;
+      display: inline-flex;
+      flex: 0 0 42px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.14), 0 0 16px rgba(168,85,247,0.38);
+    }
+    .nav-logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #d8b4fe;
+    }
+</style>
 </head>
 <body>
   <div class="blob w-[420px] h-[420px] bg-purple-800/20 top-[-100px] left-[-80px]" style="animation: blobFloat 12s ease-in-out infinite;"></div>
@@ -246,7 +266,7 @@
   <nav class="nav-glass sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-12 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline group">
-        <img src="https://files.catbox.moe/idb53w.png" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
+        <span class="nav-logo-ring"><img src="https://files.catbox.moe/idb53w.png" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'"></span>
         <span class="text-base font-bold gradient-text">LUKA-XMD</span>
       </a>
       <div class="hidden md:flex items-center gap-7">
