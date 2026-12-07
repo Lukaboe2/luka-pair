@@ -12,11 +12,8 @@
   <meta property="og:image" content="https://files.gifted.co.ke/image/u90mimage.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://files.gifted.co.ke/image/u90mimage.jpg">
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -190,231 +187,58 @@
     [data-delay="2"] { transition-delay: 0.2s; }
     [data-delay="3"] { transition-delay: 0.3s; }
     [data-delay="4"] { transition-delay: 0.4s; }
-  
-    /* Unified dark Glass UI */
-    body {
-      background:
-        radial-gradient(ellipse at 12% 8%, rgba(124,58,237,.18), transparent 34%),
-        radial-gradient(ellipse at 88% 28%, rgba(79,70,229,.13), transparent 32%),
-        #07070e !important;
-      color: #f5f3ff;
-    }
-    .nav-glass {
-      background: rgba(12, 10, 24, .68) !important;
-      border: 1px solid rgba(196, 181, 253, .13) !important;
-      border-top: 0 !important;
-      border-radius: 0 0 22px 22px !important;
-      box-shadow: 0 12px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
-      backdrop-filter: blur(22px) saturate(155%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
-    }
-    .nav-inner { position: relative; }
-    .nav-center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      padding: 6px;
-      border: 1px solid rgba(196,181,253,.12);
-      border-radius: 16px;
-      background: rgba(255,255,255,.035);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border-radius: 11px;
-      color: #a9a3b8 !important;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color .2s ease, background .2s ease, transform .2s ease;
-    }
-    .nav-link::after { display: none !important; }
-    .nav-link:hover, .nav-link.nav-current {
-      color: #fff !important;
-      background: linear-gradient(135deg, rgba(139,92,246,.27), rgba(124,58,237,.13));
-    }
-    .nav-link.nav-current { box-shadow: inset 0 0 0 1px rgba(196,181,253,.16); }
-    .github-button, .github-icon {
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid rgba(196,181,253,.2);
-      background: rgba(255,255,255,.07);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: .2s ease;
-    }
-    .github-button {
-      padding: 10px 16px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 650;
-    }
-    .github-button:hover, .github-icon:hover {
-      background: rgba(139,92,246,.2);
-      border-color: rgba(196,181,253,.4);
-      transform: translateY(-1px);
-    }
-    .github-external { font-size: 9px; opacity: .55; }
-    .github-icon {
-      width: 40px; height: 40px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 12px;
-    }
-    #menuBtn {
-      border: 1px solid rgba(196,181,253,.2);
-      background: rgba(255,255,255,.07);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .card, .feature-card {
-      background: rgba(20, 16, 35, .62) !important;
-      border: 1px solid rgba(196,181,253,.17) !important;
-      box-shadow: 0 18px 55px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.055) !important;
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-    }
-    .sidebar-link {
-      border: 1px solid transparent;
-    }
-    .sidebar-link:hover {
-      background: rgba(139,92,246,.16);
-      border-color: rgba(196,181,253,.13);
-    }
-    @media (max-width: 767px) {
-      .nav-inner { height: 62px !important; }
-      .nav-brand span { font-size: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-
-  
-    /* Screenshot-matched glass / soft-neumorphic header */
-    .top-header {
-      position: sticky; top: 0; z-index: 100;
-      width: 100%;
-      background: rgba(29, 35, 40, .76);
-      border-bottom: 1px solid rgba(255,255,255,.035);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-    }
-    .header-inner {
-      position: relative;
-      max-width: 1200px; height: 82px;
-      margin: 0 auto; padding: 0 34px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .header-brand {
-      display: inline-flex; align-items: center; gap: 14px;
-      color: #f7f7fb; text-decoration: none; min-width: 0;
-    }
-    .header-brand img {
-      width: 48px; height: 48px; object-fit: cover; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 8px 8px 18px rgba(0,0,0,.25), -5px -5px 14px rgba(255,255,255,.025);
-    }
-    .brand-copy { display:flex; flex-direction:column; gap:3px; line-height:1.1; }
-    .brand-copy strong { font-size: 18px; font-weight: 800; letter-spacing: -.35px; color:#f5f3ff; }
-    .brand-copy small { font-size: 10px; font-weight: 700; letter-spacing: 2px; color:#9ca3af; }
-    .header-controls { display:flex; align-items:center; gap:16px; }
-    .header-icon {
-      width:62px; height:62px; border:0; border-radius:19px;
-      display:inline-flex; align-items:center; justify-content:center;
-      color:#a78bfa; font-size:22px; cursor:pointer;
-      background:rgba(25,31,36,.9);
-      box-shadow: 9px 9px 20px rgba(0,0,0,.28), -7px -7px 18px rgba(255,255,255,.025), inset 1px 1px 0 rgba(255,255,255,.025);
-      transition:transform .2s ease, color .2s ease, box-shadow .2s ease;
-    }
-    .header-icon:hover { color:#c4b5fd; transform:translateY(-2px); }
-    .header-icon:active { transform:scale(.96); }
-    .nav-dropdown {
-      position:absolute; right:34px; top:calc(100% + 12px);
-      width:176px; padding:12px;
-      border:1px solid rgba(255,255,255,.035); border-radius:24px;
-      background:rgba(29,35,40,.94);
-      box-shadow: 14px 14px 30px rgba(0,0,0,.34), -8px -8px 22px rgba(255,255,255,.025);
-      backdrop-filter:blur(24px) saturate(140%);
-      -webkit-backdrop-filter:blur(24px) saturate(140%);
-      display:flex; flex-direction:column; gap:8px;
-      animation:dropdownIn .18s ease-out;
-    }
-    .nav-dropdown[hidden] { display:none !important; }
-    @keyframes dropdownIn { from { opacity:0; transform:translateY(-7px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
-    .dropdown-link {
-      min-height:48px; padding:0 14px; border-radius:15px;
-      display:flex; align-items:center; gap:11px;
-      color:#aeb4c0; text-decoration:none; font-size:12px; font-weight:800;
-      letter-spacing:.25px; background:rgba(24,30,35,.86);
-      box-shadow: 6px 6px 13px rgba(0,0,0,.23), -4px -4px 12px rgba(255,255,255,.018);
-      transition:background .18s ease, color .18s ease, transform .18s ease;
-    }
-    .dropdown-link i { width:16px; text-align:center; color:#a78bfa; }
-    .dropdown-link:hover, .dropdown-link.active {
-      color:#fff; background:rgba(124,58,237,.2); transform:translateX(-2px);
-    }
-    body.light-mode {
-      background:#e8edf2 !important; color:#202630 !important;
-    }
-    body.light-mode .top-header { background:rgba(232,237,242,.82); border-color:rgba(30,41,59,.08); }
-    body.light-mode .brand-copy strong { color:#202630; }
-    body.light-mode .brand-copy small { color:#667085; }
-    body.light-mode .header-icon, body.light-mode .nav-dropdown {
-      background:rgba(232,237,242,.94); color:#7542c8;
-      box-shadow:9px 9px 20px rgba(35,45,60,.12), -7px -7px 18px rgba(255,255,255,.85);
-    }
-    body.light-mode .dropdown-link { background:rgba(241,244,248,.95); color:#394150; }
-    body.light-mode .dropdown-link:hover, body.light-mode .dropdown-link.active { color:#5b21b6; background:rgba(196,181,253,.35); }
-    @media(max-width:600px) {
-      .header-inner { height:80px; padding:0 22px; }
-      .header-brand { gap:11px; }
-      .header-brand img { width:46px; height:46px; }
-      .brand-copy strong { font-size:17px; }
-      .brand-copy small { font-size:9px; letter-spacing:1.7px; }
-      .header-controls { gap:12px; }
-      .header-icon { width:58px; height:58px; border-radius:18px; }
-      .nav-dropdown { right:22px; width:168px; }
-    }
-    
-</style>
+  </style>
 </head>
 <body>
   <div class="blob w-96 h-96 bg-purple-800/18 top-[-80px] left-[-80px]" style="animation:blobFloat 14s ease-in-out infinite;"></div>
   <div class="blob w-72 h-72 bg-violet-600/12 bottom-[10%] right-[-60px]" style="animation:blobFloat 18s ease-in-out 5s infinite;"></div>
 
-  <nav class="top-header">
-  <div class="header-inner">
-    <a href="/" class="header-brand" aria-label="ATASSA-MD Home">
-      <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA-MD logo">
-      <span class="brand-copy">
-        <strong>ATASSA-MD</strong>
-        <small>WHATSAPP BOT</small>
-      </span>
-    </a>
+  <nav class="nav-glass sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 h-12 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 no-underline">
+        <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
+        <span class="text-base font-bold gradient-text">ATASSA-MD</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="https://github.com/mauricegift/atassa" target="_blank" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fab fa-github text-xs"></i> Source Code</a>
+        <a href="/pair" class="nav-link text-purple-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fas fa-link text-xs"></i> Pair Code</a>
+        <a href="/qr" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fas fa-qrcode text-xs"></i> QR Code</a>
+        <a href="https://t.me/mauricegift" target="_blank" class="nav-link text-gray-400 text-sm font-medium no-underline flex items-center gap-1.5"><i class="fab fa-telegram text-xs"></i> Support</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/qr" class="hidden md:inline-flex btn btn-ghost py-2 px-4 text-xs">
+          <span class="icon-animated"><i class="fas fa-qrcode"></i></span> Use QR Instead
+        </a>
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/8 text-gray-500 outline-none focus:outline-none focus:ring-0" style="transition:background 0.18s, color 0.18s;">
+          <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-    <div class="header-controls">
-      <button id="themeBtn" class="header-icon theme-button" type="button" aria-label="Switch theme" title="Switch theme">
-        <i id="themeIcon" class="fas fa-sun"></i>
-      </button>
-      <button id="menuBtn" class="header-icon menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
-        <i id="menuIcon" class="fas fa-bars"></i>
+  <div id="sidebarOverlay" class="fixed inset-0 z-40 bg-black/60 opacity-0 pointer-events-none"></div>
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 bg-[#0a0a14] border-r border-white/6 flex flex-col pt-5 pb-8 transform -translate-x-full rounded-r-3xl">
+    <div class="flex items-center justify-between px-5 mb-6">
+      <a href="/" class="flex items-center gap-2.5 no-underline">
+        <img src="https://files.gifted.co.ke/image/u90mimage.jpg" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover">
+        <span class="text-sm font-bold gradient-text">ATASSA-MD</span>
+      </a>
+      <button id="closeBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-gray-400" style="transition:background 0.18s,color 0.18s;">
+        <i class="fas fa-times text-sm"></i>
       </button>
     </div>
-
-    <div id="navDropdown" class="nav-dropdown" hidden>
-      <a href="/" class="dropdown-link "><i class="fas fa-house"></i><span>HOME</span></a>
-      <a href="/pair" class="dropdown-link active"><i class="fas fa-link"></i><span>PAIR CODE</span></a>
-      <a href="/qr" class="dropdown-link "><i class="fas fa-qrcode"></i><span>QR CODE</span></a>
-      <a href="https://github.com/mauricegift/atassa" target="_blank" rel="noopener noreferrer" class="dropdown-link"><i class="fab fa-github"></i><span>GITHUB</span></a>
+    <div class="px-3 flex-1 space-y-1">
+      <a href="/" class="sidebar-link"><i class="fas fa-home"></i> Home</a>
+      <a href="/pair" class="sidebar-link" style="background:rgba(124,58,237,0.1);color:#c084fc;"><i class="fas fa-link"></i> Pair Code</a>
+      <a href="/qr" class="sidebar-link"><i class="fas fa-qrcode"></i> QR Code</a>
+      <a href="https://github.com/mauricegift/atassa" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> Source Code</a>
+      <a href="https://t.me/mauricegift" target="_blank" class="sidebar-link"><i class="fab fa-telegram"></i> Support</a>
+      <a href="https://whatsapp.com/channel/0029VbCpYtZLtOj5LDuj7Q1p" target="_blank" class="sidebar-link"><i class="fab fa-whatsapp"></i> WA Channel</a>
     </div>
-  </div>
-</nav>
+    <div class="px-5 pt-5 border-t border-white/6">
+      <p class="text-gray-600 text-xs">Powered by Gifted Tech</p>
+    </div>
+  </aside>
 
   <main class="relative z-10">
     <section class="min-h-[calc(100vh-64px)] flex flex-col items-center justify-center px-5 py-12">
@@ -594,40 +418,29 @@
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
 
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
     const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
     const menuIcon = document.getElementById('menuIcon');
-    const navDropdown = document.getElementById('navDropdown');
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
 
-    function closeMenu() {
-      navDropdown.hidden = true;
-      menuBtn.setAttribute('aria-expanded', 'false');
+    function openSidebar() {
+      sidebar.style.transform = 'translateX(0)';
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      menuIcon.className = 'fas fa-times';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      sidebar.style.transform = 'translateX(-100%)';
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
       menuIcon.className = 'fas fa-bars';
+      document.body.style.overflow = '';
     }
-    menuBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const opening = navDropdown.hidden;
-      navDropdown.hidden = !opening;
-      menuBtn.setAttribute('aria-expanded', String(opening));
-      menuIcon.className = opening ? 'fas fa-times' : 'fas fa-bars';
-    });
-    document.addEventListener('click', (event) => {
-      if (!navDropdown.hidden && !navDropdown.contains(event.target) && !menuBtn.contains(event.target)) closeMenu();
-    });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
-
-    function applyTheme(light) {
-      document.body.classList.toggle('light-mode', light);
-      themeIcon.className = light ? 'fas fa-moon' : 'fas fa-sun';
-      themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-      themeBtn.title = light ? 'Switch to dark mode' : 'Switch to light mode';
-      try { localStorage.setItem('atassa-theme', light ? 'light' : 'dark'); } catch (_) {}
-    }
-    let savedTheme = 'dark';
-    try { savedTheme = localStorage.getItem('atassa-theme') || 'dark'; } catch (_) {}
-    applyTheme(savedTheme === 'light');
-    themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('light-mode')));
+    menuBtn.addEventListener('click', () => { sidebar.style.transform === 'translateX(0)' ? closeSidebar() : openSidebar(); menuBtn.blur(); });
+    closeBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => e.isIntersecting ? e.target.classList.add('in-view') : e.target.classList.remove('in-view'));
