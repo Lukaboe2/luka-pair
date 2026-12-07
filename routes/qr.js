@@ -10,19 +10,19 @@ const zlib = require('zlib');
 const path = require('path');
 const fs = require('fs');
 let router = express.Router();
-const pino = require("pino");
-const { sendButtons } = require('gifted-btns');
-const {
-    default: giftedConnect,
-    useMultiFileAuthState,
-    Browsers,
-    delay,
-    fetchLatestBaileysVersion
-} = require("@whiskeysockets/baileys");
 
 const sessionDir = path.join(__dirname, "session");
 
 router.get('/session', async (req, res) => {
+    const pino = require("pino");
+    const { sendButtons } = require('gifted-btns');
+    const {
+        default: giftedConnect,
+        useMultiFileAuthState,
+        Browsers,
+        delay,
+        fetchLatestBaileysVersion
+    } = require("@whiskeysockets/baileys");
     const id = giftedId();
     const sessionType = (req.query.type || 'short').toLowerCase();
     let responseSent = false;
@@ -64,103 +64,57 @@ router.get('/session', async (req, res) => {
                                 <title>ATASSA-MD | QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <style>
+                                    * { box-sizing: border-box; }
                                     body {
-                                        display: flex;
-                                        justify-content: center;
-                                        align-items: center;
-                                        min-height: 100vh;
-                                        margin: 0;
-                                        background-color: #000;
-                                        font-family: Arial, sans-serif;
-                                        color: #fff;
-                                        text-align: center;
-                                        padding: 20px;
-                                        box-sizing: border-box;
+                                        display:flex; justify-content:center; align-items:center;
+                                        min-height:100vh; margin:0; padding:24px;
+                                        background: radial-gradient(circle at 15% 15%, rgba(168,85,247,.24), transparent 34%),
+                                                    radial-gradient(circle at 85% 80%, rgba(124,58,237,.20), transparent 36%),
+                                                    linear-gradient(135deg,#090611,#151024 55%,#090611);
+                                        font-family: Inter, Arial, sans-serif; color:#fff; text-align:center;
+                                        overflow-x:hidden;
                                     }
+                                    body::before, body::after {
+                                        content:""; position:fixed; width:240px; height:240px; border-radius:50%;
+                                        filter:blur(70px); opacity:.28; pointer-events:none; z-index:0;
+                                    }
+                                    body::before { background:#a855f7; top:-90px; left:-70px; }
+                                    body::after { background:#6d28d9; right:-90px; bottom:-100px; }
                                     .container {
-                                        width: 100%;
-                                        max-width: 600px;
+                                        position:relative; z-index:1; width:100%; max-width:430px;
+                                        padding:34px 25px 28px; border-radius:28px;
+                                        background:rgba(255,255,255,.075);
+                                        border:1px solid rgba(216,180,254,.25);
+                                        box-shadow:0 24px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.12);
+                                        backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
                                     }
-                                    .qr-container {
-                                        position: relative;
-                                        margin: 20px auto;
-                                        width: 300px;
-                                        height: 300px;
-                                        display: flex;
-                                        justify-content: center;
-                                        align-items: center;
-                                    }
+                                    .qr-container { position:relative; margin:28px auto 22px; width:280px; height:280px; display:flex; justify-content:center; align-items:center; }
                                     .qr-code {
-                                        width: 300px;
-                                        height: 300px;
-                                        padding: 10px;
-                                        background: white;
-                                        border-radius: 20px;
-                                        box-shadow: 0 0 0 10px rgba(255,255,255,0.1),
-                                                    0 0 0 20px rgba(255,255,255,0.05),
-                                                    0 0 30px rgba(255,255,255,0.2);
+                                        width:260px; height:260px; padding:12px; background:#fff; border-radius:22px;
+                                        border:1px solid rgba(255,255,255,.9);
+                                        box-shadow:0 0 0 1px rgba(192,132,252,.5), 0 0 28px rgba(168,85,247,.42), 0 18px 45px rgba(0,0,0,.35);
                                     }
-                                    .qr-code img {
-                                        width: 100%;
-                                        height: 100%;
-                                    }
-                                    h1 {
-                                        color: #fff;
-                                        margin: 0 0 15px 0;
-                                        font-size: 28px;
-                                        font-weight: 800;
-                                        text-shadow: 0 0 10px rgba(255,255,255,0.3);
-                                    }
-                                    p {
-                                        color: #ccc;
-                                        margin: 20px 0;
-                                        font-size: 16px;
-                                    }
+                                    .qr-code img { display:block; width:100%; height:100%; border-radius:12px; }
+                                    h1 { color:#fff; margin:0 0 10px; font-size:26px; letter-spacing:1.5px; font-weight:850; text-shadow:0 0 22px rgba(192,132,252,.55); }
+                                    p { color:#d8cfe8; margin:18px 0; font-size:15px; line-height:1.6; }
                                     .back-btn {
-                                        display: inline-block;
-                                        padding: 12px 25px;
-                                        margin-top: 15px;
-                                        background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
-                                        color: white;
-                                        text-decoration: none;
-                                        border-radius: 30px;
-                                        font-weight: bold;
-                                        border: none;
-                                        cursor: pointer;
-                                        transition: all 0.3s ease;
-                                        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                                        display:inline-flex; align-items:center; justify-content:center; min-width:150px;
+                                        padding:13px 28px; margin-top:10px; border-radius:15px;
+                                        background:linear-gradient(135deg,#a855f7,#7e22ce); color:#fff;
+                                        text-decoration:none; font-weight:750; border:1px solid rgba(255,255,255,.22);
+                                        box-shadow:0 8px 24px rgba(126,34,206,.35); transition:transform .2s,box-shadow .2s;
                                     }
-                                    .back-btn:hover {
-                                        transform: translateY(-2px);
-                                        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                                    .back-btn:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(168,85,247,.48); }
+                                    .pulse { animation:pulse 2s infinite; }
+                                    @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(168,85,247,.38),0 0 28px rgba(168,85,247,.42); } 70% { box-shadow:0 0 0 14px rgba(168,85,247,0),0 0 34px rgba(168,85,247,.55); } }
+                                    @media(max-width:480px) {
+                                        body { padding:16px; }
+                                        .container { padding:30px 17px 24px; border-radius:24px; }
+                                        .qr-container { width:250px; height:250px; }
+                                        .qr-code { width:225px; height:225px; }
+                                        h1 { font-size:23px; }
                                     }
-                                    .pulse {
-                                        animation: pulse 2s infinite;
-                                    }
-                                    @keyframes pulse {
-                                        0% {
-                                            box-shadow: 0 0 0 0 rgba(255,255,255,0.4);
-                                        }
-                                        70% {
-                                            box-shadow: 0 0 0 15px rgba(255,255,255,0);
-                                        }
-                                        100% {
-                                            box-shadow: 0 0 0 0 rgba(255,255,255,0);
-                                        }
-                                    }
-                                    @media (max-width: 480px) {
-                                        .qr-container {
-                                            width: 260px;
-                                            height: 260px;
-                                        }
-                                        .qr-code {
-                                            width: 220px;
-                                            height: 220px;
-                                        }
-                                        h1 {
-                                            font-size: 24px;
-                                        }
-                                    }
+                                    @media(prefers-reduced-motion:reduce) { .pulse { animation:none; } *,*::before,*::after { transition:none!important; } }
                                 </style>
                             </head>
                             <body>
