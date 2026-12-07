@@ -173,9 +173,9 @@
     .hero-avatar {
       width: 80px; height: 80px;
       border-radius: 50%;
-      border: 1px solid rgba(168,85,247,0.85);
+      border: 2px solid rgba(192,132,252,0.5);
       object-fit: cover;
-      box-shadow: 0 0 10px rgba(124,58,237,0.18);
+      box-shadow: 0 0 0 6px rgba(124,58,237,0.1), 0 0 30px rgba(124,58,237,0.3);
     }
 
     [data-anim] {
@@ -216,6 +216,26 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
     }
+
+    .logo-ring {
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      border: 4px solid #a855f7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(168,85,247,0.08);
+      box-shadow: 0 0 0 5px rgba(168,85,247,0.12), 0 0 28px rgba(168,85,247,0.42);
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #d8b4fe;
+    }
   </style>
 </head>
 <body>
@@ -226,7 +246,7 @@
   <nav class="nav-glass sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-12 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline group">
-        <img src="https://files.catbox.moe/idb53w.png" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/80 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
+        <img src="https://files.catbox.moe/idb53w.png" alt="ATASSA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover" style="transition: box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 0 14px rgba(168,85,247,0.6)'" onmouseout="this.style.boxShadow='none'">
         <span class="text-base font-bold gradient-text">LUKA-XMD</span>
       </a>
       <div class="hidden md:flex items-center gap-7">
@@ -250,7 +270,7 @@
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 bg-[#0a0a14] border-r border-white/6 flex flex-col pt-5 pb-8 transform -translate-x-full rounded-r-3xl">
     <div class="flex items-center justify-between px-5 mb-6">
       <a href="/" class="flex items-center gap-2.5 no-underline">
-        <img src="https://files.catbox.moe/idb53w.png" alt="LUKA" class="w-8 h-8 rounded-full border border-purple-500/80 object-cover">
+        <img src="https://files.catbox.moe/idb53w.png" alt="LUKA" class="w-8 h-8 rounded-full border border-purple-500/50 object-cover">
         <span class="text-sm font-bold gradient-text">LUKA-XMD</span>
       </a>
       <button id="closeBtn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-gray-400" style="transition: background 0.18s, color 0.18s;">
@@ -274,7 +294,7 @@
     <section class="min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-16">
       <div class="max-w-3xl mx-auto w-full">
         <div class="flex justify-center mb-6" data-anim="zoom-in">
-          <img src="https://files.catbox.moe/idb53w.png" alt="LUKA-XMD" class="hero-avatar">
+          <div class="logo-ring"><img src="https://files.catbox.moe/idb53w.png" alt="LUKA-XMD" class="hero-avatar"></div>
         </div>
         <div class="flex justify-center mb-5" data-anim="fade-up" data-delay="1">
           <span class="badge-pill"><span class="status-dot"></span> Session Server Active</span>
@@ -357,7 +377,7 @@
     <footer class="py-8 px-5 bg-[#040408]">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2 no-underline">
-          <img src="https://files.catbox.moe/idb53w.png" alt="LUKA" class="w-6 h-6 rounded-full border border-purple-500/70 object-cover">
+          <img src="https://files.catbox.moe/idb53w.png" alt="LUKA" class="w-6 h-6 rounded-full border border-purple-500/40 object-cover">
           <span class="text-xs font-bold gradient-text">LUKA-XMD</span>
         </a>
         <p class="text-gray-700 text-xs text-center">
