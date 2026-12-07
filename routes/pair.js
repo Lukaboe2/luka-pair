@@ -9,16 +9,6 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 let router = express.Router();
-const pino = require("pino");
-const { sendButtons } = require('gifted-btns');
-const {
-    default: giftedConnect,
-    useMultiFileAuthState,
-    delay,
-    fetchLatestBaileysVersion,
-    makeCacheableSignalKeyStore,
-    Browsers
-} = require("@whiskeysockets/baileys");
 
 const sessionDir = path.join(__dirname, "session");
 
@@ -38,6 +28,16 @@ try {
 } catch (_) {}
 
 router.get('/', async (req, res) => {
+    const pino = require("pino");
+    const { sendButtons } = require('gifted-btns');
+    const {
+        default: giftedConnect,
+        useMultiFileAuthState,
+        delay,
+        fetchLatestBaileysVersion,
+        makeCacheableSignalKeyStore,
+        Browsers
+    } = require("@whiskeysockets/baileys");
     const id = giftedId();
     let num = (req.query.number || '').replace(/[^0-9]/g, '');
     const sessionType = (req.query.type || 'short').toLowerCase();
