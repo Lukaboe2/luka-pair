@@ -39,8 +39,20 @@ router.get('/', async (req, res) => {
         Browsers
     } = require("@whiskeysockets/baileys");
     const id = giftedId();
-    let num = (req.query.number || '').replace(/[^0-9]/g, '');
+    let num = String(req.query.number || '').replace(/[^0-9]/g, '');
     const sessionType = (req.query.type || 'short').toLowerCase();
+
+    if (!/^\d{10,15}$/.test(num)) {
+        return res.status(400).json({ code: "Invalid phone number. Use country code and digits only, e.g. 2557XXXXXXXX." });
+    }
+    if (!['short', 'long'].includes(sessionType)) {
+        return res.status(400).json({ code: "Invalid session type." });
+    }
+    try {
+        fs.mkdirSync(sessionDir, { recursive: true });
+    } catch (err) {
+        return res.status(500).json({ code: "Unable to prepare pairing session storage." });
+    }
     let responseSent = false;
     let sessionCleanedUp = false;
     let pairingDone = false;
