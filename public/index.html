@@ -461,8 +461,8 @@
       window.addEventListener('pointermove', (event) => {
         if (activePointer !== null) tilt(event);
       }, { passive: true });
-      window.addEventListener('pointerup', reset, { passive: true });
-      window.addEventListener('pointercancel', reset, { passive: true });
+      window.addEventListener('pointerup', () => { activePointer = null; }, { passive: true });
+      window.addEventListener('pointercancel', () => { activePointer = null; }, { passive: true });
       window.addEventListener('blur', reset);
     })();
 
