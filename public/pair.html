@@ -334,7 +334,7 @@
   </ol>
 </div>
 
-            <p id="generalError class="text-red-400 text-xs text-center mt-3 hidden"></p>
+            <p id="generalError" class="text-red-400 text-xs text-center mt-3 hidden"></p>
 
             <div class="mt-5 pt-5 border-t border-white/6 flex items-center justify-center gap-3">
               <span class="text-gray-600 text-xs">Prefer QR?</span>
@@ -523,9 +523,16 @@
       submitBtn.disabled = true;
 
       try {
-        const res  = await fetch(`/code?number=${encodeURIComponent(num)}&type=${selectedType}`);
-        const data = await res.json();
-        const code = data.code || '';
+        const res = await fetch(`/code/?number=${encodeURIComponent(num)}&type=${encodeURIComponent(selectedType)}`, {
+          headers: { 'Accept': 'application/json' }
+        });
+        let data;
+        try {
+          data = await res.json();
+        } catch (_) {
+          throw new Error(`Server returned an invalid response (HTTP ${res.status}). Check the deployment logs.`);
+        }
+        const code = String(data.code || '').trim();
         if (!res.ok || !code || code.toLowerCase().includes('error') || code.toLowerCase().includes('unavailable')) {
           throw new Error(code || 'Service unavailable. Please try again.');
         }
