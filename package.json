@@ -1,17 +1,17 @@
 {
-  "name": "atassa-session",
+  "name": "luka-pair",
   "main": "./index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "pm2 start index.js --deep-monitoring --attach --name giftedsess",
+    "start": "node index.js",
     "stop": "pm2 stop giftedsess",
     "restart": "pm2 restart giftedsess"
   },
-  "author": "Gifted Tech",
+  "author": "LUKABRAND",
   "license": "MIT",
   "dependencies": {
     "@whiskeysockets/baileys": "npm:baileys@6.7.21",
-    "body-parser": "*",
+    "compression": "^1.8.1",
     "dotenv": "*",
     "express": "*",
     "gifted-btns": "*",

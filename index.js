@@ -1,18 +1,31 @@
 const express = require("express");
 const path = require("path");
-const bodyParser = require("body-parser");
+const compression = require("compression");
 const config = require("./config");
 const { PORT } = config;
 const { qrRoute, pairRoute } = require("./routes");
 const { init, isConfigured, getSession } = require("./luka/sessionStore");
 const app = express();
-app.set("json spaces", 2);
+app.set("json spaces", 0);
+app.disable("x-powered-by");
 
 require("events").EventEmitter.defaultMaxListeners = 2000;
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(compression({ threshold: 1024 }));
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: false, limit: "1mb" }));
+app.use(express.static(path.join(__dirname, "public"), {
+    etag: true,
+    lastModified: true,
+    maxAge: "7d",
+    setHeaders(res, filePath) {
+        if (path.extname(filePath).toLowerCase() === ".html") {
+            res.setHeader("Cache-Control", "no-cache");
+        } else {
+            res.setHeader("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400");
+        }
+    }
+}));
 
 app.get("/pair", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "pair.html"), { dotfiles: "allow" }, (err) => {
@@ -54,17 +67,19 @@ app.get("/health", (req, res) => {
     res.json({
         status: 200,
         success: true,
-        service: "Gifted Session",
+        service: "LUKA Pair Session",
         storage: isConfigured() ? "database" : "inline-zlib",
         timestamp: new Date().toISOString(),
     });
 });
 
-app.listen(PORT, () => {
-    console.log(
-        `\nDeployment Successful!\n\n Atassa-Session-Server Running on http://localhost:${PORT}`,
-    );
-    init(config);
+const server = app.listen(PORT, "0.0.0.0", () => {
+    console.log(`LUKA Pair Server listening on port ${PORT}`);
+    // Keep database startup from delaying the HTTP listener or Render health checks.
+    init(config).catch(err => console.error("Session storage initialization failed:", err.message));
 });
+
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
 
 module.exports = app;
