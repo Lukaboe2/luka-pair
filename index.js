@@ -67,14 +67,14 @@ app.get("/health", (req, res) => {
     res.json({
         status: 200,
         success: true,
-        service: "Gifted Session",
+        service: "LUKA Pair Session",
         storage: isConfigured() ? "database" : "inline-zlib",
         timestamp: new Date().toISOString(),
     });
 });
 
 const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Atassa Session Server listening on port ${PORT}`);
+    console.log(`LUKA Pair Server listening on port ${PORT}`);
     // Keep database startup from delaying the HTTP listener or Render health checks.
     init(config).catch(err => console.error("Session storage initialization failed:", err.message));
 });
