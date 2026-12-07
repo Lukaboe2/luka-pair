@@ -9,6 +9,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 let router = express.Router();
+let baileysVersionPromise;
 
 const sessionDir = path.join(__dirname, "session");
 
@@ -67,9 +68,18 @@ router.get('/', async (req, res) => {
     }
 
     async function GIFTED_PAIR_CODE() {
-        const { version } = await fetchLatestBaileysVersion();
-       // console.log(`[pair:${id}] version:`, version, '| registered:', false);
-        const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
+        // Fetch the Baileys version once and initialize auth storage in parallel.
+        // This removes the serial network + filesystem wait on every pairing request.
+        baileysVersionPromise ||= fetchLatestBaileysVersion().catch(err => {
+            baileysVersionPromise = null;
+            throw err;
+        });
+        const [versionInfo, authState] = await Promise.all([
+            baileysVersionPromise,
+            useMultiFileAuthState(path.join(sessionDir, id))
+        ]);
+        const { version } = versionInfo;
+        const { state, saveCreds } = authState;
 
         let Gifted;
         try {
@@ -196,7 +206,7 @@ router.get('/', async (req, res) => {
 
         // Request pairing code AFTER listeners are attached (avoids missing close events)
         if (!Gifted.authState.creds.registered) {
-            await delay(2000); // brief wait for WS to establish
+            await delay(800); // short wait for the WebSocket to become ready
           //  console.log(`[pair:${id}] Requesting pairing code for ${num}`);
             try {
                 const code = await Gifted.requestPairingCode(num);
