@@ -10,19 +10,19 @@ const zlib = require('zlib');
 const path = require('path');
 const fs = require('fs');
 let router = express.Router();
+const pino = require("pino");
+const { sendButtons } = require('gifted-btns');
+const {
+    default: giftedConnect,
+    useMultiFileAuthState,
+    Browsers,
+    delay,
+    fetchLatestBaileysVersion
+} = require("@whiskeysockets/baileys");
 
 const sessionDir = path.join(__dirname, "session");
 
 router.get('/session', async (req, res) => {
-    const pino = require("pino");
-    const { sendButtons } = require('gifted-btns');
-    const {
-        default: giftedConnect,
-        useMultiFileAuthState,
-        Browsers,
-        delay,
-        fetchLatestBaileysVersion
-    } = require("@whiskeysockets/baileys");
     const id = giftedId();
     const sessionType = (req.query.type || 'short').toLowerCase();
     let responseSent = false;
