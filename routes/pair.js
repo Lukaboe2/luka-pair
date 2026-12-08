@@ -1,9 +1,9 @@
 const { 
     pantherId,
     removeFile,
-    sendConnectedMessage
+    sendSessionMessage
 } = require('../luka');
-const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
+const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER } = require('../config');
 const express = require('express');
 const zlib = require('zlib');
 const fs = require('fs');
@@ -154,12 +154,6 @@ router.get('/', async (req, res) => {
                     // handshake; sending the instant it opens often fails.
                     await delay(4000);
 
-                    try {
-                        await sendConnectedMessage(Panther, ownerJid, { repo: BOT_REPO, channel: WA_CHANNEL, host: HOST_LINK, footer: MSG_FOOTER });
-                    } catch (connectionMsgError) {
-                        console.error(`[pair:${id}] Connection message failed:`, connectionMsgError.message);
-                    }
-
                     await delay(1500);
                     await saveCreds();
                     await lastCredsSave;
@@ -190,7 +184,7 @@ router.get('/', async (req, res) => {
                     let sessionSent = false, sendAttempts = 0;
                     while (sendAttempts < 5 && !sessionSent) {
                         try {
-                            await Panther.sendMessage(ownerJid, { text: sessionId });
+                            await sendSessionMessage(Panther, ownerJid, { sessionId, repo: BOT_REPO, channel: WA_CHANNEL, footer: MSG_FOOTER });
                             sessionSent = true;
                             console.log(`[pair:${id}] Session sent successfully`);
                         } catch (sendError) {

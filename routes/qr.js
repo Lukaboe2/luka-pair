@@ -1,9 +1,9 @@
 const { 
     pantherId,
     removeFile,
-    sendConnectedMessage
+    sendSessionMessage
 } = require('../luka');
-const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
+const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER } = require('../config');
 const QRCode = require('qrcode');
 const zlib = require('zlib');
 const express = require('express');
@@ -158,12 +158,6 @@ router.get('/session', async (req, res) => {
                     const ownerJid = Panther.user?.id;
                     if (!ownerJid) throw new Error('Connected socket has no owner JID');
 
-                    try {
-                        await sendConnectedMessage(Panther, ownerJid, { repo: BOT_REPO, channel: WA_CHANNEL, host: HOST_LINK, footer: MSG_FOOTER });
-                    } catch (connectionMsgError) {
-                        console.error(`[qr:${id}] Connection message failed:`, connectionMsgError.message);
-                    }
-
                     await delay(1500);
                     await saveCreds();
 
@@ -203,7 +197,7 @@ router.get('/session', async (req, res) => {
 
                         while (sendAttempts < 5 && !sessionSent) {
                             try {
-                                await Panther.sendMessage(ownerJid, { text: sessionId });
+                                await sendSessionMessage(Panther, ownerJid, { sessionId, repo: BOT_REPO, channel: WA_CHANNEL, footer: MSG_FOOTER });
                                 sessionSent = true;
                             } catch (sendError) {
                                 console.error(`[qr:${id}] Session send attempt ${sendAttempts + 1} failed:`, sendError.message);
