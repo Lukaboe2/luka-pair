@@ -54,7 +54,7 @@ app.get("/health", (req, res) => {
     res.json({
         status: 200,
         success: true,
-        service: "PANTHERR X ULTRA Session",
+        service: "LUKA-XMD Session",
         storage: isConfigured() ? "database" : "inline-zlib",
         timestamp: new Date().toISOString(),
     });
@@ -62,7 +62,7 @@ app.get("/health", (req, res) => {
 
 app.listen(PORT, () => {
     console.log(
-        `\nPANTHERR X ULTRA Session Server Running on http://localhost:${PORT}`,
+        `\nLUKA-XMD Session Server Running on http://localhost:${PORT}`,
     );
     init(config);
 });
