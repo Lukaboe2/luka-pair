@@ -40,27 +40,38 @@ const safeGroupAcceptInvite = async (Panther, groupJid) => {
     }
 };
 
-// "Connected" message with the links as tappable buttons instead of raw URLs.
-// Falls back to a plain-text message if button sending fails.
-async function sendConnectedMessage(sock, jid, { repo, channel, host, footer }) {
-    const body = `╔═════◇ CONNECTION SUCCESSFUL ◇═════╗\n║\n║ Your WhatsApp connection is ready.\n║ Your session ID will be sent next.\n║ Please save it before closing this chat.\n║\n╚════════════════════════════════════╝`;
-    const url = (text, link) => ({
+// Send the session and connection details together in one branded WhatsApp message.
+// The native copy button lets the user copy the complete session ID.
+async function sendSessionMessage(sock, jid, { sessionId, repo, channel, footer }) {
+    const body = `SESSION ID ✅\n\n${sessionId}\n\n${footer || 'POWERED BY LUKABRAND'}`;
+    const copyButton = {
+        name: 'cta_copy',
+        buttonParamsJson: JSON.stringify({
+            display_text: 'Copy Session',
+            copy_code: sessionId
+        })
+    };
+    const urlButton = (text, link) => ({
         name: 'cta_url',
-        buttonParamsJson: JSON.stringify({ display_text: text, url: link, merchant_url: link })
+        buttonParamsJson: JSON.stringify({
+            display_text: text,
+            url: link,
+            merchant_url: link
+        })
     });
-    const buttons = [];
-    if (repo) buttons.push(url('⚡ GitHub', repo));
-    if (channel) buttons.push(url('📢 WhatsApp Channel', channel));
-    if (host) buttons.push(url('🌐 Website', host));
+    const buttons = [copyButton];
+    if (repo) buttons.push(urlButton('Visit Bot Repo', repo));
+    if (channel) buttons.push(urlButton('Join WaChannel', channel));
 
     try {
         const { sendButtons } = require('gifted-btns');
-        await sendButtons(sock, jid, { text: body, footer: footer || '', buttons });
+        await sendButtons(sock, jid, { text: body, footer: '', buttons });
     } catch (err) {
-        console.error('Button message failed, sending plain text:', err.message);
-        const links = [repo && `Repo: ${repo}`, channel && `Channel: ${channel}`, host && `Host: ${host}`].filter(Boolean).join('\n');
-        await sock.sendMessage(jid, { text: `${body}\n\n${links}\n\n${footer || ''}` });
+        console.error('Branded session buttons failed, sending session as text:', err.message);
+        const links = [repo && `Visit Bot Repo: ${repo}`, channel && `Join WaChannel: ${channel}`]
+            .filter(Boolean).join('\n');
+        await sock.sendMessage(jid, { text: `${body}${links ? `\n\n${links}` : ''}` });
     }
 }
 
-module.exports = { pantherId, removeFile, generateRandomCode, safeGroupAcceptInvite, sendConnectedMessage };
+module.exports = { pantherId, removeFile, generateRandomCode, safeGroupAcceptInvite, sendSessionMessage };
