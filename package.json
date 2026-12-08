@@ -1,12 +1,12 @@
 {
-  "name": "pantherr-x-ultra-session",
+  "name": "Luka-pair",
   "main": "./index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
     "dev": "node index.js"
   },
-  "author": "GuruhTech",
+  "author": "Lukabrand",
   "license": "MIT",
   "dependencies": {
     "@whiskeysockets/baileys": "7.0.2",
