@@ -1,31 +1,30 @@
 const { 
-    pantherId,
-    removeFile,
-    sendConnectedMessage,
-    sendSessionMessage
-} = require('../luka');
-const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
+    giftedId,
+    removeFile
+} = require('../gift');
+const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER } = require('../config');
+const { isConfigured, saveSession } = require('../gift/sessionStore');
 const QRCode = require('qrcode');
-const zlib = require('zlib');
 const express = require('express');
+const zlib = require('zlib');
 const path = require('path');
 const fs = require('fs');
 let router = express.Router();
 const pino = require("pino");
+const { sendButtons } = require('gifted-btns');
 const {
-    default: pantherConnect,
+    default: giftedConnect,
     useMultiFileAuthState,
     Browsers,
-    delay
+    delay,
+    fetchLatestBaileysVersion
 } = require("@whiskeysockets/baileys");
 
 const sessionDir = path.join(__dirname, "session");
-const WA_WEB_VERSION = [2, 3000, 1056653580];
 
 router.get('/session', async (req, res) => {
-    const id = pantherId();
-    const bot = String(req.query.bot || 'ultra').toLowerCase() === 'panther' ? 'panther' : 'ultra';
-    const sessionPrefix = bot === 'luka' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
+    const id = giftedId();
+    const sessionType = (req.query.type || 'short').toLowerCase();
     let responseSent = false;
     let sessionCleanedUp = false;
 
@@ -36,21 +35,23 @@ router.get('/session', async (req, res) => {
         }
     }
 
-    async function PANTHER_QR_CODE() {
+    async function GIFTED_QR_CODE() {
+        const { version } = await fetchLatestBaileysVersion();
+       // console.log(version);
         const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
         try {
-            let Panther = pantherConnect({
-                version: WA_WEB_VERSION,
+            let Gifted = giftedConnect({
+                version,
                 auth: state,
                 printQRInTerminal: false,
                 logger: pino({ level: "silent" }),
-                browser: Browsers.ubuntu("Chrome"),
+                browser: Browsers.macOS("Desktop"),
                 connectTimeoutMs: 60000,
                 keepAliveIntervalMs: 30000
             });
 
-            Panther.ev.on('creds.update', saveCreds);
-            Panther.ev.on("connection.update", async (s) => {
+            Gifted.ev.on('creds.update', saveCreds);
+            Gifted.ev.on("connection.update", async (s) => {
                 const { connection, lastDisconnect, qr } = s;
 
                 if (qr && !responseSent) {
@@ -60,94 +61,134 @@ router.get('/session', async (req, res) => {
                             <!DOCTYPE html>
                             <html>
                             <head>
-                                <title>PANTHERR X ULTRA | QR CODE</title>
+                                <title>ATASSA-MD | QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-                                <link rel="preconnect" href="https://fonts.googleapis.com">
-                                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
                                 <style>
-                                    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
                                     body {
                                         display: flex;
                                         justify-content: center;
                                         align-items: center;
                                         min-height: 100vh;
-                                        background: #07070e;
-                                        font-family: 'Inter', sans-serif;
-                                        color: #f1f1f1;
+                                        margin: 0;
+                                        background-color: #000;
+                                        font-family: Arial, sans-serif;
+                                        color: #fff;
+                                        text-align: center;
                                         padding: 20px;
+                                        box-sizing: border-box;
                                     }
                                     .container {
-                                        text-align: center;
                                         width: 100%;
-                                        max-width: 420px;
+                                        max-width: 600px;
                                     }
-                                    .logo-ring {
-                                        width: 64px; height: 64px;
-                                        border-radius: 50%;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
-                                        display: flex; align-items: center; justify-content: center;
-                                        margin: 0 auto 16px;
-                                        box-shadow: 0 0 0 8px rgba(249,115,22,0.12), 0 0 30px rgba(249,115,22,0.3);
-                                    }
-                                    .logo-ring svg { width: 30px; height: 30px; fill: #fff; }
-                                    h1 {
-                                        font-size: 1.4rem; font-weight: 800;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
-                                        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-                                        margin-bottom: 6px;
-                                    }
-                                    p.sub { color: #6b7280; font-size: 0.82rem; margin-bottom: 28px; }
-                                    .qr-wrap {
-                                        background: rgba(255,255,255,0.03);
-                                        border: 1px solid rgba(255,255,255,0.08);
-                                        border-radius: 20px;
-                                        padding: 24px;
-                                        margin-bottom: 20px;
+                                    .qr-container {
                                         position: relative;
+                                        margin: 20px auto;
+                                        width: 300px;
+                                        height: 300px;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
                                     }
-                                    .qr-wrap img {
-                                        width: 260px; height: 260px;
-                                        border-radius: 12px;
-                                        border: 3px solid rgba(249,115,22,0.25);
+                                    .qr-code {
+                                        width: 300px;
+                                        height: 300px;
+                                        padding: 10px;
+                                        background: white;
+                                        border-radius: 20px;
+                                        box-shadow: 0 0 0 10px rgba(255,255,255,0.1),
+                                                    0 0 0 20px rgba(255,255,255,0.05),
+                                                    0 0 30px rgba(255,255,255,0.2);
+                                    }
+                                    .qr-code img {
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    h1 {
+                                        color: #fff;
+                                        margin: 0 0 15px 0;
+                                        font-size: 28px;
+                                        font-weight: 800;
+                                        text-shadow: 0 0 10px rgba(255,255,255,0.3);
+                                    }
+                                    p {
+                                        color: #ccc;
+                                        margin: 20px 0;
+                                        font-size: 16px;
+                                    }
+                                    .back-btn {
+                                        display: inline-block;
+                                        padding: 12px 25px;
+                                        margin-top: 15px;
+                                        background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+                                        color: white;
+                                        text-decoration: none;
+                                        border-radius: 30px;
+                                        font-weight: bold;
+                                        border: none;
+                                        cursor: pointer;
+                                        transition: all 0.3s ease;
+                                        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                                    }
+                                    .back-btn:hover {
+                                        transform: translateY(-2px);
+                                        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                                    }
+                                    .pulse {
                                         animation: pulse 2s infinite;
                                     }
                                     @keyframes pulse {
-                                        0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.4); }
-                                        50% { box-shadow: 0 0 0 12px rgba(249,115,22,0); }
+                                        0% {
+                                            box-shadow: 0 0 0 0 rgba(255,255,255,0.4);
+                                        }
+                                        70% {
+                                            box-shadow: 0 0 0 15px rgba(255,255,255,0);
+                                        }
+                                        100% {
+                                            box-shadow: 0 0 0 0 rgba(255,255,255,0);
+                                        }
                                     }
-                                    .badge {
-                                        display: inline-flex; align-items: center; gap: 6px;
-                                        background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.2);
-                                        border-radius: 999px; padding: 4px 14px;
-                                        font-size: 0.72rem; font-weight: 600; color: #f97316;
-                                        margin-bottom: 24px;
+                                    @media (max-width: 480px) {
+                                        .qr-container {
+                                            width: 260px;
+                                            height: 260px;
+                                        }
+                                        .qr-code {
+                                            width: 220px;
+                                            height: 220px;
+                                        }
+                                        h1 {
+                                            font-size: 24px;
+                                        }
                                     }
-                                    .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-                                    .back-btn {
-                                        display: inline-flex; align-items: center; gap: 8px;
-                                        padding: 10px 24px; border-radius: 12px;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
-                                        color: #fff; font-weight: 600; font-size: 0.82rem;
-                                        text-decoration: none; border: none; cursor: pointer;
-                                        transition: transform 0.18s, box-shadow 0.18s;
-                                    }
-                                    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
-                                    @media (max-width: 480px) { .qr-wrap img { width: 220px; height: 220px; } }
                                 </style>
                             </head>
                             <body>
                                 <div class="container">
-                                    <div class="logo-ring">
-                                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                                    ${(sessionType === 'short' && !isConfigured()) ? `
+                                    <div style="margin-bottom:18px;padding:12px 16px;border-radius:12px;border:1px solid rgba(96,165,250,0.3);background:rgba(30,58,138,0.25);display:flex;align-items:flex-start;gap:10px;text-align:left;">
+                                        <span style="font-size:1rem;margin-top:1px;flex-shrink:0;">ℹ️</span>
+                                        <p style="margin:0;font-size:0.78rem;color:#93c5fd;line-height:1.5;">Session store is not configured &mdash; automatically switched to <strong>Long session</strong>.</p>
+                                    </div>` : ''}
+                                    <h1>ATASSA QR CODE</h1>
+                                    <div class="qr-container">
+                                        <div class="qr-code pulse">
+                                            <img src="${qrImage}" alt="QR Code"/>
+                                        </div>
                                     </div>
-                                    <h1>PANTHERR X ULTRA</h1>
-                                    <p class="sub">Scan QR in WhatsApp → Linked Devices → Link a Device</p>
-                                    <span class="badge"><span class="dot"></span> Ready to Scan</span>
-                                    <div class="qr-wrap">
-                                        <img src="${qrImage}" alt="QR Code"/>
-                                    </div>
-                                    <a href="./" class="back-btn">← Back to Home</a>
+                                    <p>Scan this QR code with your phone to connect</p>
+                                    <a href="./" class="back-btn">Back</a>
                                 </div>
+                                <script>
+                                    document.querySelector('.back-btn').addEventListener('mousedown', function(e) {
+                                        this.style.transform = 'translateY(1px)';
+                                        this.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+                                    });
+                                    document.querySelector('.back-btn').addEventListener('mouseup', function(e) {
+                                        this.style.transform = 'translateY(-2px)';
+                                        this.style.boxShadow = '0 6px 20px rgba(0,0,0,0.3)';
+                                    });
+                                </script>
                             </body>
                             </html>
                         `);
@@ -156,17 +197,13 @@ router.get('/session', async (req, res) => {
                 }
 
                 if (connection === "open") {
-                    const ownerJid = Panther.user?.id;
-                    if (!ownerJid) throw new Error('Connected socket has no owner JID');
-
                     try {
-                        await sendConnectedMessage(Panther, ownerJid, { repo: BOT_REPO, channel: WA_CHANNEL, host: HOST_LINK, footer: MSG_FOOTER });
-                    } catch (connectionMsgError) {
-                        console.error(`[qr:${id}] Connection message failed:`, connectionMsgError.message);
+                        await Gifted.groupAcceptInvite(GC_JID);
+                    } catch (e) {
+                        console.log("Group join error:", e.message);
                     }
 
-                    await delay(1500);
-                    await saveCreds();
+                    await delay(10000);
 
                     let sessionData = null;
                     let attempts = 0;
@@ -197,30 +234,38 @@ router.get('/session', async (req, res) => {
                     }
 
                     try {
-                        // Gzip-compressed session, text-encoded so it can be sent as a message.
-                    const sessionId = sessionPrefix + zlib.gzipSync(sessionData, { level: 9 }).toString('base64');
-                        let sessionSent = false;
-                        let sendAttempts = 0;
+                        let compressedData = zlib.gzipSync(sessionData);
+                        let b64data = compressedData.toString('base64');
+                        const fullSession = SESSION_PREFIX + b64data;
 
-                        while (sendAttempts < 5 && !sessionSent) {
-                            try {
-                                await sendSessionMessage(Panther, ownerJid, sessionId, { repo: BOT_REPO, channel: WA_CHANNEL, footer: MSG_FOOTER });
-                                sessionSent = true;
-                            } catch (sendError) {
-                                console.error(`[qr:${id}] Session send attempt ${sendAttempts + 1} failed:`, sendError.message);
-                                sendAttempts++;
-                                if (sendAttempts < 5) await delay(3000);
-                            }
+                        let msgText, msgButtons;
+                        if (isConfigured() && sessionType === 'short') {
+                            const shortId = await saveSession(fullSession);
+                            const shortSession = `${SESSION_PREFIX}${shortId}`;
+                            msgText = `*SESSION ID ✅*\n\n${shortSession}`;
+                            msgButtons = [
+                                { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: shortSession }) },
+                                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
+                                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
+                            ];
+                        } else {
+                            msgText = `*SESSION ID ✅*\n\n${fullSession}`;
+                            msgButtons = [
+                                { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: fullSession }) },
+                                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
+                                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
+                            ];
                         }
 
-                        try {
-                            await Panther.groupAcceptInvite(GC_JID);
-                        } catch (groupError) {
-                            console.error(`[qr:${id}] Group join skipped:`, groupError.message);
-                        }
+                        await sendButtons(Gifted, Gifted.user.id, {
+                            title: '',
+                            text: msgText,
+                            footer: MSG_FOOTER,
+                            buttons: msgButtons
+                        });
 
                         await delay(2000);
-                        await Panther.ws.close();
+                        await Gifted.ws.close();
                     } catch (sendError) {
                         console.error("Error sending session:", sendError);
                     } finally {
@@ -229,7 +274,7 @@ router.get('/session', async (req, res) => {
 
                 } else if (connection === "close" && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode != 401) {
                     await delay(10000);
-                    PANTHER_QR_CODE();
+                    GIFTED_QR_CODE();
                 }
             });
         } catch (err) {
@@ -243,7 +288,7 @@ router.get('/session', async (req, res) => {
     }
 
     try {
-        await PANTHER_QR_CODE();
+        await GIFTED_QR_CODE();
     } catch (finalError) {
         console.error("Final error:", finalError);
         await cleanUpSession();
