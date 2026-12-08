@@ -43,7 +43,7 @@ const safeGroupAcceptInvite = async (Panther, groupJid) => {
 // Send the session and connection details together in one branded WhatsApp message.
 // The native copy button lets the user copy the complete session ID.
 async function sendSessionMessage(sock, jid, { sessionId, repo, channel, footer }) {
-    const body = `SESSION ID ✅\n\n${sessionId}${footer ? `\n\n${footer}` : ''}`;
+    const body = `SESSION ID ✅\n\n${sessionId}`;
     const copyButton = {
         name: 'cta_copy',
         buttonParamsJson: JSON.stringify({
@@ -65,12 +65,12 @@ async function sendSessionMessage(sock, jid, { sessionId, repo, channel, footer 
 
     try {
         const { sendButtons } = require('gifted-btns');
-        await sendButtons(sock, jid, { text: body, footer: '', buttons });
+        await sendButtons(sock, jid, { text: body, footer: footer || 'POWERED BY LUKABRAND', buttons });
     } catch (err) {
         console.error('Branded session buttons failed, sending session as text:', err.message);
         const links = [repo && `Visit Bot Repo: ${repo}`, channel && `Join WaChannel: ${channel}`]
             .filter(Boolean).join('\n');
-        await sock.sendMessage(jid, { text: `${body}${links ? `\n\n${links}` : ''}` });
+        await sock.sendMessage(jid, { text: `${body}${links ? `\n\n${links}` : ''}\n\n${footer || 'POWERED BY LUKABRAND'}` });
     }
 }
 
