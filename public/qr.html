@@ -371,21 +371,30 @@ body.dark .input-field{color:var(--ui-text)!important}
     const closeBtn = document.getElementById('closeBtn');
     const menuIcon = document.getElementById('menuIcon');
 
+    let sidebarOpen = false;
     function openSidebar() {
+      sidebarOpen = true;
       sidebar.style.transform = 'translateX(0)';
       overlay.style.opacity = '1';
       overlay.style.pointerEvents = 'auto';
       menuIcon.className = 'fas fa-times';
       document.body.style.overflow = 'hidden';
+      menuBtn.setAttribute('aria-expanded', 'true');
     }
     function closeSidebar() {
+      sidebarOpen = false;
       sidebar.style.transform = 'translateX(125%)';
       overlay.style.opacity = '0';
       overlay.style.pointerEvents = 'none';
       menuIcon.className = 'fas fa-bars';
       document.body.style.overflow = '';
+      menuBtn.setAttribute('aria-expanded', 'false');
     }
-    menuBtn.addEventListener('click', () => { sidebar.style.transform === 'translateX(0)' ? closeSidebar() : openSidebar(); menuBtn.blur(); });
+    menuBtn.addEventListener('click', () => {
+      if (sidebarOpen) closeSidebar();
+      else openSidebar();
+      menuBtn.blur();
+    });
     closeBtn.addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
 
@@ -492,7 +501,7 @@ body.dark .card, body.dark .feature-card {
 /* Mobile navigation: compact floating dropdown under the hamburger */
 #sidebar {
   position: fixed !important;
-  top: 130px !important;
+  top: 116px !important;
   right: 16px !important;
   left: auto !important;
   bottom: auto !important;
