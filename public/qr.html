@@ -344,13 +344,13 @@ body.dark .input-field{color:var(--ui-text)!important}
     </section>
 
     <div class="divider-line"></div>
-    <footer class="py-8 px-5" style="background:linear-gradient(135deg,rgba(76,29,149,.34) 0%,rgba(30,18,54,.72) 48%,rgba(7,7,14,.88) 100%);border-top:1px solid rgba(168,85,247,.18);">
+    <footer class="py-8 px-5 bg-[#040408]">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2 no-underline">
           <img src="https://files.catbox.moe/idb53w.png" alt="LUKA" class="w-6 h-6 rounded-full border border-purple-500/40 object-cover">
           <span class="text-xs font-bold gradient-text">LUKA-XMD</span>
         </a>
-        <p class="text-purple-200/70 text-xs text-center">
+        <p class="text-gray-700 text-xs text-center">
           &copy; <span id="yr"></span> LUKA-XMD &mdash; ʙᴜɪʟᴛ ʙʏ <a href="https://github.com/Lukabrand" target="_blank" class="text-purple-400 no-underline font-medium" style="transition:color 0.18s;" onmouseover="this.style.color='#c084fc'" onmouseout="this.style.color='#a855f7'">ʟᴜᴋᴀʙʀᴀɴᴅ</a>
         </p>
         <div class="flex gap-2">
@@ -371,30 +371,21 @@ body.dark .input-field{color:var(--ui-text)!important}
     const closeBtn = document.getElementById('closeBtn');
     const menuIcon = document.getElementById('menuIcon');
 
-    let sidebarOpen = false;
     function openSidebar() {
-      sidebarOpen = true;
       sidebar.style.transform = 'translateX(0)';
       overlay.style.opacity = '1';
       overlay.style.pointerEvents = 'auto';
       menuIcon.className = 'fas fa-times';
       document.body.style.overflow = 'hidden';
-      menuBtn.setAttribute('aria-expanded', 'true');
     }
     function closeSidebar() {
-      sidebarOpen = false;
       sidebar.style.transform = 'translateX(125%)';
       overlay.style.opacity = '0';
       overlay.style.pointerEvents = 'none';
       menuIcon.className = 'fas fa-bars';
       document.body.style.overflow = '';
-      menuBtn.setAttribute('aria-expanded', 'false');
     }
-    menuBtn.addEventListener('click', () => {
-      if (sidebarOpen) closeSidebar();
-      else openSidebar();
-      menuBtn.blur();
-    });
+    menuBtn.addEventListener('click', () => { sidebar.style.transform === 'translateX(0)' ? closeSidebar() : openSidebar(); menuBtn.blur(); });
     closeBtn.addEventListener('click', closeSidebar);
     overlay.addEventListener('click', closeSidebar);
 
@@ -501,17 +492,17 @@ body.dark .card, body.dark .feature-card {
 /* Mobile navigation: compact floating dropdown under the hamburger */
 #sidebar {
   position: fixed !important;
-  top: 116px !important;
+  top: 130px !important;
   right: 16px !important;
   left: auto !important;
   bottom: auto !important;
-  width: 190px !important;
+  width: 236px !important;
   height: auto !important;
-  max-height: calc(100vh - 135px) !important;
+  max-height: calc(100vh - 155px) !important;
   overflow-y: auto !important;
-  padding: 10px !important;
+  padding: 14px 12px !important;
   border: 1px solid rgba(167,139,250,.10) !important;
-  border-radius: 15px !important;
+  border-radius: 25px !important;
   background: var(--ui-bg, #f7f3ff) !important;
   box-shadow: 12px 12px 26px rgba(20,12,35,.20), -5px -5px 16px rgba(255,255,255,.05) !important;
   transform: translateX(125%);
@@ -523,19 +514,19 @@ body.dark .card, body.dark .feature-card {
   padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 7px !important;
+  gap: 10px !important;
 }
 #sidebar .sidebar-link {
-  min-height: 44px !important;
+  min-height: 58px !important;
   display: flex !important;
   align-items: center !important;
-  padding: 0 14px !important;
-  border-radius: 15px !important;
+  padding: 0 18px !important;
+  border-radius: 19px !important;
   background: var(--ui-bg, #f7f3ff) !important;
   color: var(--ui-muted, #71677f) !important;
-  font-size: 13px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
-  box-shadow: 5px 5px 10px rgba(20,12,35,.12), -3px -3px 8px rgba(255,255,255,.04) !important;
+  box-shadow: 7px 7px 14px rgba(20,12,35,.13), -5px -5px 12px rgba(255,255,255,.045) !important;
   transform: none !important;
 }
 #sidebar .sidebar-link:hover,
