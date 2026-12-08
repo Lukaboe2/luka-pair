@@ -174,15 +174,19 @@
     /* LUKA-PAIR Soft UI theme system */
     .theme-toggle {
       position: absolute; left: 50%; top: 50%; right: auto; transform: translate(-50%, -50%);
-      z-index: 99999; width: 48px; height: 48px; border: 0; border-radius: 50%;
+      z-index: 99999; width: 34px; height: 34px; border: 0; border-radius: 50%;
       display: grid; place-items: center; cursor: pointer; color: #7c3aed;
       background: #f5f3ff;
-      box-shadow: 7px 7px 16px rgba(109,40,217,.14), -7px -7px 16px rgba(255,255,255,.95), inset 1px 1px 2px rgba(255,255,255,.9);
+      box-shadow: 4px 4px 9px rgba(109,40,217,.12), -4px -4px 9px rgba(255,255,255,.95), inset 1px 1px 2px rgba(255,255,255,.9);
       transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
     }
     .theme-toggle:hover { transform: translate(-50%, -50%) scale(1.07); }
     .theme-toggle:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
-    .theme-toggle i { font-size: 18px; }
+    .theme-toggle i { font-size: 14px; }
+    @media (max-width: 480px) {
+      .theme-toggle { width: 32px; height: 32px; }
+      .theme-toggle i { font-size: 13px; }
+    }
 
     html[data-theme="light"] body { background: #f5f3ff !important; color: #27213a !important; }
     html[data-theme="light"] .nav-glass { background: rgba(250,249,255,.88) !important; border-color: rgba(124,58,237,.10) !important; box-shadow: 0 5px 18px rgba(73,49,120,.06); }
