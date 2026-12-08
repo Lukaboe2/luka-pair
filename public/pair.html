@@ -504,7 +504,7 @@ body.dark .input-field{color:var(--ui-text)!important}
       document.body.style.overflow = 'hidden';
     }
     function closeSidebar() {
-      sidebar.style.transform = 'translateX(-100%)';
+      sidebar.style.transform = 'translateX(125%)';
       overlay.style.opacity = '0';
       overlay.style.pointerEvents = 'none';
       menuIcon.className = 'fas fa-bars';
@@ -692,5 +692,77 @@ body.dark .card, body.dark .feature-card {
   color: var(--ui-text) !important;
 }
 </style>
+
+<style id="luka-dropdown-menu-visual">
+/* Mobile navigation: compact floating dropdown under the hamburger */
+#sidebar {
+  position: fixed !important;
+  top: 130px !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 236px !important;
+  height: auto !important;
+  max-height: calc(100vh - 155px) !important;
+  overflow-y: auto !important;
+  padding: 14px 12px !important;
+  border: 1px solid rgba(167,139,250,.10) !important;
+  border-radius: 25px !important;
+  background: var(--ui-bg, #f7f3ff) !important;
+  box-shadow: 12px 12px 26px rgba(20,12,35,.20), -5px -5px 16px rgba(255,255,255,.05) !important;
+  transform: translateX(125%);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1) !important;
+}
+#sidebar > div:first-child,
+#sidebar > div:last-child { display: none !important; }
+#sidebar > div:nth-child(2) {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#sidebar .sidebar-link {
+  min-height: 58px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 18px !important;
+  border-radius: 19px !important;
+  background: var(--ui-bg, #f7f3ff) !important;
+  color: var(--ui-muted, #71677f) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  box-shadow: 7px 7px 14px rgba(20,12,35,.13), -5px -5px 12px rgba(255,255,255,.045) !important;
+  transform: none !important;
+}
+#sidebar .sidebar-link:hover,
+#sidebar .sidebar-link:focus {
+  color: var(--ui-purple, #6d28d9) !important;
+  background: rgba(109,40,217,.07) !important;
+}
+#sidebar .sidebar-link i { width: 0 !important; display: none !important; }
+#sidebarOverlay {
+  background: transparent !important;
+  transition: opacity .2s ease !important;
+}
+body.dark #sidebar {
+  background: #171421 !important;
+  border-color: rgba(196,181,253,.10) !important;
+  box-shadow: 12px 12px 26px rgba(0,0,0,.38), -5px -5px 16px rgba(255,255,255,.025) !important;
+}
+body.dark #sidebar .sidebar-link {
+  background: #20202a !important;
+  color: #9299a6 !important;
+  box-shadow: 7px 7px 14px #0c0b12, -5px -5px 12px #252130 !important;
+}
+body.dark #sidebar .sidebar-link:hover,
+body.dark #sidebar .sidebar-link:focus {
+  color: #a78bfa !important;
+  background: rgba(167,139,250,.10) !important;
+}
+@media (min-width: 768px) {
+  #sidebar { top: 90px !important; right: max(24px, calc((100vw - 1152px)/2)) !important; }
+}
+</style>
+
 </body>
 </html>
