@@ -1,15 +1,11 @@
-const { 
-    giftedId,
-    removeFile
-} = require('../luka');
+const { giftedId, removeFile } = require('../luka');
 const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER } = require('../config');
 const { isConfigured, saveSession } = require('../luka/sessionStore');
 const zlib = require('zlib');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-let router = express.Router();
-const pino = require("pino");
+const pino = require('pino');
 const { sendButtons } = require('gifted-btns');
 const {
     default: giftedConnect,
@@ -18,59 +14,122 @@ const {
     fetchLatestBaileysVersion,
     makeCacheableSignalKeyStore,
     Browsers
-} = require("@whiskeysockets/baileys");
+} = require('@whiskeysockets/baileys');
 
-const sessionDir = path.join(__dirname, "session");
-
-// Cleanup stale session dirs older than 10 minutes on startup
-try {
-    if (fs.existsSync(sessionDir)) {
-        const cutoff = Date.now() - 10 * 60 * 1000;
-        for (const entry of fs.readdirSync(sessionDir)) {
-            try {
-                const p = path.join(sessionDir, entry);
-                if (fs.statSync(p).isDirectory() && fs.statSync(p).mtimeMs < cutoff) {
-                    fs.rmSync(p, { recursive: true, force: true });
-                }
-            } catch (_) {}
-        }
-    }
-} catch (_) {}
+const router = express.Router();
+const sessionDir = path.join(__dirname, 'session');
 
 router.get('/', async (req, res) => {
     const id = giftedId();
-    let num = (req.query.number || '').replace(/[^0-9]/g, '');
-    const sessionType = (req.query.type || 'short').toLowerCase();
+    const num = String(req.query.number || '').replace(/\D/g, '');
+    const sessionType = String(req.query.type || 'short').toLowerCase() === 'long' ? 'long' : 'short';
+    const authDir = path.join(sessionDir, id);
+    const logger = pino({ level: 'silent' });
     let responseSent = false;
-    let sessionCleanedUp = false;
-    let pairingDone = false;
+    let pairingCodeSent = false;
+    let reconnecting = false;
+    let finished = false;
+    let sessionProcessing = false;
+    let socket = null;
     let reconnectCount = 0;
-    const MAX_RECONNECTS = 10;
+    const MAX_RECONNECTS = 12;
 
-    async function cleanUpSession() {
-        if (!sessionCleanedUp) {
-            sessionCleanedUp = true;
-            try { await removeFile(path.join(sessionDir, id)); } catch (_) {}
+    const sendHttp = (status, body) => {
+        if (!responseSent && !res.headersSent && !res.destroyed) {
+            responseSent = true;
+            res.status(status).json(body);
+        }
+    };
+
+    async function cleanup() {
+        if (finished) return;
+        finished = true;
+        try { if (socket?.ws && socket.ws.readyState !== 3) socket.ws.close(); } catch (_) {}
+        try { await removeFile(authDir); } catch (_) {}
+    }
+
+    async function deliverSession(sock) {
+        if (sessionProcessing || finished) return;
+        sessionProcessing = true;
+        try {
+            // Wait for Baileys to persist the registered credentials before reading them.
+            let sessionData = null;
+            for (let i = 0; i < 30 && !sessionData; i++) {
+                try {
+                    const credsPath = path.join(authDir, 'creds.json');
+                    if (fs.existsSync(credsPath)) {
+                        const data = fs.readFileSync(credsPath);
+                        if (data.length > 50) {
+                            const creds = JSON.parse(data.toString('utf8'));
+                            if (creds.registered) sessionData = data;
+                        }
+                    }
+                } catch (_) {}
+                if (!sessionData) await delay(2000);
+            }
+
+            if (!sessionData) {
+                console.error(`[pair:${id}] Connection opened but registered creds were not saved.`);
+                return;
+            }
+
+            const fullSession = SESSION_PREFIX + zlib.gzipSync(sessionData).toString('base64');
+            let sessionText = fullSession;
+
+            if (sessionType === 'short' && isConfigured()) {
+                const shortId = await saveSession(fullSession);
+                sessionText = `${SESSION_PREFIX}${shortId}`;
+            }
+
+            const buttons = [
+                { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: sessionText }) },
+                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
+                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
+            ];
+
+            const jid = sock.user?.id;
+            if (!jid) throw new Error('WhatsApp connected but user JID is missing');
+
+            let sent = false;
+            for (let attempt = 1; attempt <= 5 && !sent; attempt++) {
+                try {
+                    await sendButtons(sock, jid, {
+                        title: '',
+                        text: `*SESSION ID ✅*\n\n${sessionText}`,
+                        footer: MSG_FOOTER,
+                        buttons
+                    });
+                    sent = true;
+                    console.log(`[pair:${id}] Session delivered successfully.`);
+                } catch (err) {
+                    console.error(`[pair:${id}] Session send attempt ${attempt} failed: ${err.message}`);
+                    if (attempt < 5) await delay(3000);
+                }
+            }
+            if (!sent) throw new Error('Could not send session to the linked WhatsApp account');
+        } catch (err) {
+            console.error(`[pair:${id}] Session processing failed: ${err.stack || err.message}`);
+        } finally {
+            await delay(1500);
+            await cleanup();
         }
     }
 
-    async function GIFTED_PAIR_CODE() {
-        const { version } = await fetchLatestBaileysVersion();
-       // console.log(`[pair:${id}] version:`, version, '| registered:', false);
-        const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
-
-        let Gifted;
+    async function startSocket() {
+        if (finished) return;
+        let state, saveCreds;
         try {
-            const pinoLogger = pino({ level: "fatal" }).child({ level: "fatal" });
-            Gifted = giftedConnect({
+            ({ state, saveCreds } = await useMultiFileAuthState(authDir));
+            const { version } = await fetchLatestBaileysVersion();
+            const sock = giftedConnect({
                 version,
                 auth: {
                     creds: state.creds,
-                    keys: makeCacheableSignalKeyStore(state.keys, pinoLogger),
+                    keys: makeCacheableSignalKeyStore(state.keys, logger)
                 },
                 printQRInTerminal: false,
-                logger: pinoLogger,
-                browser: Browsers.macOS("Safari"),
+                logger,
+                browser: Browsers.macOS('Safari'),
                 syncFullHistory: false,
                 generateHighQualityLinkPreview: true,
                 shouldIgnoreJid: jid => !!jid?.endsWith('@g.us'),
@@ -79,141 +138,78 @@ router.get('/', async (req, res) => {
                 connectTimeoutMs: 60000,
                 keepAliveIntervalMs: 30000
             });
-        } catch (err) {
-            console.error(`[pair:${id}] giftedConnect failed:`, err.message);
-            if (!responseSent && !res.headersSent) {
-                res.status(500).json({ code: "Service is Currently Unavailable" });
-                responseSent = true;
-            }
-            await cleanUpSession();
-            return;
-        }
+            socket = sock;
 
-        // Attach ALL event listeners FIRST before any async work
-        Gifted.ev.on('creds.update', saveCreds);
+            sock.ev.on('creds.update', () => {
+                saveCreds().catch(err => console.error(`[pair:${id}] Credential save failed: ${err.message}`));
+            });
 
-        Gifted.ev.on("connection.update", async (s) => {
-            const { connection, lastDisconnect } = s;
-            const statusCode = lastDisconnect?.error?.output?.statusCode;
-           // console.log("[pair:"+id+"] event: "+JSON.stringify(Object.keys(s))+" conn="+connection+" status="+statusCode);
+            sock.ev.on('connection.update', async update => {
+                const { connection, lastDisconnect } = update;
+                const statusCode = lastDisconnect?.error?.output?.statusCode;
 
-            if (connection === "open") {
-                pairingDone = true;
-               // console.log(`[pair:${id}] Pairing complete — connection open, saving session`);
-                try {
-                    try { await Gifted.groupAcceptInvite(GC_JID); } catch (_) {}
-
-                    await delay(50000);
-
-                    let sessionData = null;
-                    let attempts = 0;
-                    while (attempts < 15 && !sessionData) {
-                        try {
-                            const credsPath = path.join(sessionDir, id, "creds.json");
-                            if (fs.existsSync(credsPath)) {
-                                const data = fs.readFileSync(credsPath);
-                                if (data && data.length > 100) { sessionData = data; break; }
-                            }
-                            await delay(8000);
-                        } catch (_) { await delay(2000); }
-                        attempts++;
+                if (connection === 'open') {
+                    console.log(`[pair:${id}] WhatsApp connection opened.`);
+                    try { if (GC_JID) await sock.groupAcceptInvite(GC_JID); } catch (err) {
+                        console.log(`[pair:${id}] Optional group join skipped: ${err.message}`);
                     }
-
-                    if (!sessionData) { await cleanUpSession(); return; }
-
-                    const compressedData = zlib.gzipSync(sessionData);
-                    const b64data = compressedData.toString('base64');
-                    const fullSession = SESSION_PREFIX + b64data;
-
-                    let msgText, msgButtons;
-                    if (isConfigured() && sessionType === 'short') {
-                        const shortId = await saveSession(fullSession);
-                        const shortSession = `${SESSION_PREFIX}${shortId}`;
-                        msgText = `*SESSION ID ✅*\n\n${shortSession}`;
-                        msgButtons = [
-                            { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: shortSession }) },
-                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
-                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
-                        ];
-                    } else {
-                        msgText = `*SESSION ID ✅*\n\n${fullSession}`;
-                        msgButtons = [
-                            { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: fullSession }) },
-                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
-                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
-                        ];
-                    }
-
-                    await delay(5000);
-                    let sessionSent = false, sendAttempts = 0;
-                    while (sendAttempts < 5 && !sessionSent) {
-                        try {
-                            await sendButtons(Gifted, Gifted.user.id, {
-                                title: '', text: msgText, footer: MSG_FOOTER, buttons: msgButtons
-                            });
-                            sessionSent = true;
-                            console.log(`[pair:${id}] Session sent successfully`);
-                        } catch (sendError) {
-                            console.error(`[pair:${id}] Send attempt ${sendAttempts + 1} failed:`, sendError.message);
-                            sendAttempts++;
-                            if (sendAttempts < 5) await delay(3000);
-                        }
-                    }
-
-                    await delay(3000);
-                    try { await Gifted.ws.close(); } catch (_) {}
-                } catch (sessionError) {
-                    console.error(`[pair:${id}] Session processing error:`, sessionError.message);
-                } finally {
-                    await cleanUpSession();
-                }
-
-            } else if (connection === "close") {
-                if (pairingDone || statusCode === 401 || reconnectCount >= MAX_RECONNECTS) {
-                   // console.log(`[pair:${id}] Not reconnecting (done=${pairingDone}, status=${statusCode}, attempts=${reconnectCount})`);
-                    await cleanUpSession();
+                    await deliverSession(sock);
                     return;
                 }
-                // WhatsApp sends 515 (restart required) after pairing code entry — must reconnect
-                reconnectCount++;
-               // console.log(`[pair:${id}] Reconnect #${reconnectCount} in 5s (status ${statusCode})`);
-                await delay(5000);
-                GIFTED_PAIR_CODE();
-            }
-        });
 
-        // Request pairing code AFTER listeners are attached (avoids missing close events)
-        if (!Gifted.authState.creds.registered) {
-            await delay(2000); // brief wait for WS to establish
-          //  console.log(`[pair:${id}] Requesting pairing code for ${num}`);
-            try {
-                const code = await Gifted.requestPairingCode(num);
-                console.log(`[pair:${id}] Got code: ${code}`);
-                if (!responseSent && !res.headersSent) {
-                    res.json({ code: code, fallback: sessionType === 'short' && !isConfigured() });
-                    responseSent = true;
+                if (connection === 'close' && !finished) {
+                    console.log(`[pair:${id}] Connection closed. Status: ${statusCode || 'unknown'}`);
+                    if (statusCode === 401 || reconnectCount >= MAX_RECONNECTS) {
+                        sendHttp(400, { code: 'Pairing failed. Please request a new code.' });
+                        await cleanup();
+                        return;
+                    }
+                    if (reconnecting) return;
+                    reconnecting = true;
+                    reconnectCount++;
+                    try {
+                        // 515 is WhatsApp's normal restart-required response after pairing.
+                        await delay(statusCode === 515 ? 1500 : 4000);
+                        await startSocket();
+                    } catch (err) {
+                        console.error(`[pair:${id}] Reconnect failed: ${err.message}`);
+                        sendHttp(500, { code: 'Connection failed. Please try again.' });
+                        await cleanup();
+                    } finally {
+                        reconnecting = false;
+                    }
                 }
-            } catch (codeErr) {
-                console.error(`[pair:${id}] requestPairingCode error:`, codeErr.message);
-                if (!responseSent && !res.headersSent) {
-                    res.status(500).json({ code: "Failed to generate pairing code" });
-                    responseSent = true;
-                }
-                await cleanUpSession();
+            });
+
+            if (!state.creds.registered && !pairingCodeSent) {
+                await delay(1500);
+                const code = await sock.requestPairingCode(num);
+                pairingCodeSent = true;
+                console.log(`[pair:${id}] Pairing code generated.`);
+                sendHttp(200, {
+                    code,
+                    fallback: sessionType === 'short' && !isConfigured()
+                });
+            } else if (state.creds.registered) {
+                console.log(`[pair:${id}] Registered credentials found; waiting for connection.`);
             }
-        } else {
-            console.log(`[pair:${id}] Creds already registered — awaiting reconnect/open`);
+        } catch (err) {
+            console.error(`[pair:${id}] Socket startup failed: ${err.stack || err.message}`);
+            if (!pairingCodeSent) sendHttp(500, { code: 'Failed to generate pairing code. Check server logs.' });
+            await cleanup();
         }
     }
 
+    if (num.length < 10 || num.length > 15) {
+        return res.status(400).json({ code: 'Enter a valid phone number.' });
+    }
+
     try {
-        await GIFTED_PAIR_CODE();
-    } catch (finalError) {
-        console.error(`[pair:${id}] Final error:`, finalError.message);
-        await cleanUpSession();
-        if (!responseSent && !res.headersSent) {
-            res.status(500).json({ code: "Service Error" });
-        }
+        await startSocket();
+    } catch (err) {
+        console.error(`[pair:${id}] Pair route failed: ${err.message}`);
+        sendHttp(500, { code: 'Pairing service error.' });
+        await cleanup();
     }
 });
 
