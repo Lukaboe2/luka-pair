@@ -59,79 +59,88 @@ router.get('/session', async (req, res) => {
                             <!DOCTYPE html>
                             <html>
                             <head>
-                                <title>LUKA-XMD | QR CODE</title>
+                                <title>PANTHERR X ULTRA | QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <link rel="preconnect" href="https://fonts.googleapis.com">
                                 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
                                 <style>
-                                    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+                                    * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+                                    :root { color-scheme: dark; }
                                     body {
-                                        display: flex;
-                                        justify-content: center;
-                                        align-items: center;
-                                        min-height: 100vh;
-                                        background: #07070e;
-                                        font-family: 'Inter', sans-serif;
-                                        color: #f1f1f1;
-                                        padding: 20px;
+                                        min-height: 100vh; display: flex; align-items: center; justify-content: center;
+                                        padding: 24px; overflow-x: hidden; position: relative;
+                                        font-family: 'Inter', sans-serif; color: #f5f3ff;
+                                        background: radial-gradient(ellipse at 15% 10%, rgba(147,51,234,.30), transparent 42%),
+                                                    radial-gradient(ellipse at 90% 85%, rgba(124,58,237,.24), transparent 40%),
+                                                    linear-gradient(145deg, #090612 0%, #130b25 48%, #080611 100%);
                                     }
+                                    body::before, body::after {
+                                        content: ''; position: fixed; width: 280px; height: 280px; border-radius: 50%;
+                                        filter: blur(85px); opacity: .35; pointer-events: none; z-index: 0;
+                                    }
+                                    body::before { background: #9333ea; top: -110px; left: -90px; }
+                                    body::after { background: #6d28d9; right: -100px; bottom: -120px; }
                                     .container {
-                                        text-align: center;
-                                        width: 100%;
-                                        max-width: 420px;
+                                        position: relative; z-index: 1; text-align: center; width: 100%; max-width: 430px;
+                                        padding: 34px 26px 28px; border-radius: 30px;
+                                        background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+                                        border: 1px solid rgba(216,180,254,.22);
+                                        box-shadow: 0 28px 80px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12), 0 0 45px rgba(124,58,237,.12);
+                                        backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
                                     }
                                     .logo-ring {
-                                        width: 64px; height: 64px;
-                                        border-radius: 50%;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
-                                        display: flex; align-items: center; justify-content: center;
-                                        margin: 0 auto 16px;
-                                        box-shadow: 0 0 0 8px rgba(249,115,22,0.12), 0 0 30px rgba(249,115,22,0.3);
+                                        width: 66px; height: 66px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+                                        margin: 0 auto 18px; color: white;
+                                        background: linear-gradient(135deg, #a855f7, #6d28d9);
+                                        border: 1px solid rgba(255,255,255,.25);
+                                        box-shadow: 0 10px 32px rgba(124,58,237,.42), inset 0 1px 0 rgba(255,255,255,.3);
                                     }
                                     .logo-ring svg { width: 30px; height: 30px; fill: #fff; }
                                     h1 {
-                                        font-size: 1.4rem; font-weight: 800;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
+                                        font-size: 1.45rem; font-weight: 800; letter-spacing: .04em;
+                                        background: linear-gradient(110deg, #f5d0fe, #c084fc 48%, #8b5cf6);
                                         -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-                                        margin-bottom: 6px;
+                                        margin-bottom: 8px;
                                     }
-                                    p.sub { color: #6b7280; font-size: 0.82rem; margin-bottom: 28px; }
+                                    p.sub { color: #c4b5d9; font-size: .82rem; line-height: 1.6; margin-bottom: 22px; }
                                     .qr-wrap {
-                                        background: rgba(255,255,255,0.03);
-                                        border: 1px solid rgba(255,255,255,0.08);
-                                        border-radius: 20px;
-                                        padding: 24px;
-                                        margin-bottom: 20px;
-                                        position: relative;
+                                        position: relative; padding: 18px; margin: 0 auto 20px; width: fit-content; max-width: 100%;
+                                        border-radius: 24px; background: rgba(255,255,255,.92);
+                                        border: 1px solid rgba(216,180,254,.75);
+                                        box-shadow: 0 0 0 7px rgba(168,85,247,.10), 0 18px 42px rgba(0,0,0,.32), 0 0 34px rgba(168,85,247,.20);
                                     }
                                     .qr-wrap img {
-                                        width: 260px; height: 260px;
-                                        border-radius: 12px;
-                                        border: 3px solid rgba(249,115,22,0.25);
-                                        animation: pulse 2s infinite;
+                                        display: block; width: 260px; height: 260px; max-width: 100%; object-fit: contain;
+                                        border-radius: 8px; background: #fff; animation: qrGlow 2.8s ease-in-out infinite;
                                     }
-                                    @keyframes pulse {
-                                        0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.4); }
-                                        50% { box-shadow: 0 0 0 12px rgba(249,115,22,0); }
+                                    @keyframes qrGlow {
+                                        0%,100% { box-shadow: 0 0 0 0 rgba(168,85,247,.12); }
+                                        50% { box-shadow: 0 0 0 8px rgba(168,85,247,.10); }
                                     }
                                     .badge {
-                                        display: inline-flex; align-items: center; gap: 6px;
-                                        background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.2);
-                                        border-radius: 999px; padding: 4px 14px;
-                                        font-size: 0.72rem; font-weight: 600; color: #f97316;
-                                        margin-bottom: 24px;
+                                        display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+                                        padding: 7px 15px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+                                        color: #e9d5ff; background: rgba(168,85,247,.13); border: 1px solid rgba(192,132,252,.28);
+                                        box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
                                     }
-                                    .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+                                    .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 9px #4ade80; }
                                     .back-btn {
-                                        display: inline-flex; align-items: center; gap: 8px;
-                                        padding: 10px 24px; border-radius: 12px;
-                                        background: linear-gradient(135deg, #f97316, #ef4444);
-                                        color: #fff; font-weight: 600; font-size: 0.82rem;
-                                        text-decoration: none; border: none; cursor: pointer;
-                                        transition: transform 0.18s, box-shadow 0.18s;
+                                        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+                                        padding: 12px 25px; border-radius: 14px; text-decoration: none; cursor: pointer;
+                                        color: #fff; font-size: .83rem; font-weight: 700;
+                                        background: linear-gradient(115deg, #9333ea, #6d28d9 55%, #7c3aed);
+                                        border: 1px solid rgba(216,180,254,.28);
+                                        box-shadow: 0 10px 26px rgba(109,40,217,.32), inset 0 1px 0 rgba(255,255,255,.22);
+                                        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
                                     }
-                                    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
-                                    @media (max-width: 480px) { .qr-wrap img { width: 220px; height: 220px; } }
+                                    .back-btn:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 14px 32px rgba(124,58,237,.42); }
+                                    @media (max-width: 480px) {
+                                        body { padding: 16px; }
+                                        .container { padding: 28px 18px 24px; border-radius: 25px; }
+                                        .qr-wrap { padding: 13px; border-radius: 20px; }
+                                        .qr-wrap img { width: 220px; height: 220px; }
+                                    }
+                                    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
                                 </style>
                             </head>
                             <body>
@@ -139,7 +148,7 @@ router.get('/session', async (req, res) => {
                                     <div class="logo-ring">
                                         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
                                     </div>
-                                    <h1>LUKA QR CODE</h1>
+                                    <h1>PANTHERR X ULTRA</h1>
                                     <p class="sub">Scan QR in WhatsApp → Linked Devices → Link a Device</p>
                                     <span class="badge"><span class="dot"></span> Ready to Scan</span>
                                     <div class="qr-wrap">
