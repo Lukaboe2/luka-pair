@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-function giftedId(num = 4) {
+function pantherId(num = 4) {
     let result = "";
     const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     for (let i = 0; i < num; i++) {
@@ -24,10 +24,10 @@ async function removeFile(FilePath) {
     return true;
 }
 
-const safeGroupAcceptInvite = async (Gifted, groupJid) => {
+const safeGroupAcceptInvite = async (Panther, groupJid) => {
     if (!groupJid) return false;
     try {
-        await Gifted.groupAcceptInvite(groupJid);
+        await Panther.groupAcceptInvite(groupJid);
         return true;
     } catch (error) {
         switch (error.data) {
@@ -40,4 +40,27 @@ const safeGroupAcceptInvite = async (Gifted, groupJid) => {
     }
 };
 
-module.exports = { giftedId, removeFile, generateRandomCode, safeGroupAcceptInvite };
+// "Connected" message with the links as tappable buttons instead of raw URLs.
+// Falls back to a plain-text message if button sending fails.
+async function sendConnectedMessage(sock, jid, { repo, channel, host, footer }) {
+    const body = `╔═════◇ CONNECTION SUCCESSFUL ◇═════╗\n║\n║ Your WhatsApp connection is ready.\n║ Your session ID will be sent next.\n║ Please save it before closing this chat.\n║\n╚════════════════════════════════════╝`;
+    const url = (text, link) => ({
+        name: 'cta_url',
+        buttonParamsJson: JSON.stringify({ display_text: text, url: link, merchant_url: link })
+    });
+    const buttons = [];
+    if (repo) buttons.push(url('⚡ GitHub', repo));
+    if (channel) buttons.push(url('📢 WhatsApp Channel', channel));
+    if (host) buttons.push(url('🌐 Website', host));
+
+    try {
+        const { sendButtons } = require('gifted-btns');
+        await sendButtons(sock, jid, { text: body, footer: footer || '', buttons });
+    } catch (err) {
+        console.error('Button message failed, sending plain text:', err.message);
+        const links = [repo && `Repo: ${repo}`, channel && `Channel: ${channel}`, host && `Host: ${host}`].filter(Boolean).join('\n');
+        await sock.sendMessage(jid, { text: `${body}\n\n${links}\n\n${footer || ''}` });
+    }
+}
+
+module.exports = { pantherId, removeFile, generateRandomCode, safeGroupAcceptInvite, sendConnectedMessage };
