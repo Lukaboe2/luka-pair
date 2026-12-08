@@ -2,7 +2,7 @@ const {
     pantherId,
     removeFile,
     sendConnectedMessage
-} = require('../panther');
+} = require('../luka');
 const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
 const express = require('express');
 const zlib = require('zlib');
@@ -47,7 +47,7 @@ router.get('/', async (req, res) => {
         .replace(/[^0-9]/g, '')
         .replace(/^00/, '');
     const bot = String(req.query.bot || 'ultra').toLowerCase() === 'panther' ? 'panther' : 'ultra';
-    const sessionPrefix = bot === 'panther' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
+    const sessionPrefix = bot === 'luka' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
     let responseSent = false;
     let sessionCleanedUp = false;
     let pairingDone = false;
