@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>LUKA-XMD | Pair Code Login</title>
   <meta name="description" content="Link your WhatsApp account to LUKA-XMD using a pair code. Fast, secure, and simple.">
-  <meta name="theme-color" content="#7c3aed">
+  <meta name="theme-color" content="#f5f3ff">
+  <script>
+    (() => { try { const saved = localStorage.getItem('luka-pair-theme'); document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light'); } catch (_) { document.documentElement.setAttribute('data-theme', 'light'); } })();
+  </script>
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="LUKA-XMD | Pair Code Login">
   <meta property="og:description" content="Link your WhatsApp with LUKA-XMD using a pair code — no QR scan needed.">
@@ -227,9 +231,62 @@
       object-fit: cover;
       border: 1px solid #d8b4fe;
     }
+
+
+    /* LUKA-PAIR Soft UI theme system */
+    .theme-toggle {
+      position: fixed; right: 15px; top: 50%; transform: translateY(-50%);
+      z-index: 99999; width: 48px; height: 48px; border: 0; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: #7c3aed;
+      background: #f5f3ff;
+      box-shadow: 7px 7px 16px rgba(109,40,217,.14), -7px -7px 16px rgba(255,255,255,.95), inset 1px 1px 2px rgba(255,255,255,.9);
+      transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-50%) scale(1.07); }
+    .theme-toggle:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
+    .theme-toggle i { font-size: 18px; }
+
+    html[data-theme="light"] body { background: #f5f3ff !important; color: #27213a !important; }
+    html[data-theme="light"] .nav-glass { background: rgba(250,249,255,.88) !important; border-color: rgba(124,58,237,.10) !important; box-shadow: 0 5px 18px rgba(73,49,120,.06); }
+    html[data-theme="light"] #sidebar { background: #f4f0ff !important; border-color: rgba(124,58,237,.12) !important; box-shadow: 12px 0 35px rgba(55,35,90,.12); }
+    html[data-theme="light"] .feature-card,
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .bg-white\/\[0\.03\],
+    html[data-theme="light"] [class*="bg-white/5"],
+    html[data-theme="light"] [class*="bg-white/\[0.0"] {
+      background: #f7f5ff !important; border-color: rgba(124,58,237,.12) !important;
+      box-shadow: 8px 8px 18px rgba(87,65,130,.10), -8px -8px 18px rgba(255,255,255,.95) !important;
+    }
+    html[data-theme="light"] [class*="bg-\[#0"],
+    html[data-theme="light"] [class*="bg-\[#070"],
+    html[data-theme="light"] [class*="bg-\[#1"] { background-color: #f4f0ff !important; }
+    html[data-theme="light"] [class*="text-white"],
+    html[data-theme="light"] [class*="text-gray-100"],
+    html[data-theme="light"] [class*="text-gray-200"] { color: #302747 !important; }
+    html[data-theme="light"] [class*="text-gray-300"],
+    html[data-theme="light"] [class*="text-gray-400"] { color: #665b7d !important; }
+    html[data-theme="light"] [class*="text-gray-500"],
+    html[data-theme="light"] [class*="text-gray-600"] { color: #817694 !important; }
+    html[data-theme="light"] [class*="border-white/"] { border-color: rgba(124,58,237,.13) !important; }
+    html[data-theme="light"] .btn-ghost { background: #f4f0ff !important; border-color: rgba(124,58,237,.18) !important; color: #6d28d9 !important; box-shadow: 5px 5px 12px rgba(87,65,130,.10), -5px -5px 12px #fff !important; }
+    html[data-theme="light"] .sidebar-link { color: #655978 !important; }
+    html[data-theme="light"] .sidebar-link:hover { background: rgba(124,58,237,.09) !important; color: #6d28d9 !important; }
+    html[data-theme="light"] .input-field,
+    html[data-theme="light"] input,
+    html[data-theme="light"] select,
+    html[data-theme="light"] textarea { background: #f7f5ff !important; color: #302747 !important; border-color: rgba(124,58,237,.2) !important; box-shadow: inset 4px 4px 9px rgba(87,65,130,.08), inset -4px -4px 9px #fff !important; }
+    html[data-theme="light"] .input-field::placeholder,
+    html[data-theme="light"] input::placeholder { color: #968aa9 !important; }
+    html[data-theme="light"] .divider-line { background: linear-gradient(90deg, transparent, rgba(124,58,237,.16), transparent) !important; }
+    html[data-theme="light"] .theme-toggle { color: #f5f3ff; background: #34244e; box-shadow: 6px 6px 14px rgba(35,20,60,.24), -5px -5px 12px rgba(255,255,255,.85); }
+    html[data-theme="dark"] .theme-toggle { color: #7c3aed; background: #f5f3ff; }
+    @media (max-width: 480px) { .theme-toggle { right: 9px; width: 43px; height: 43px; } }
+    @media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
+
 </style>
 </head>
 <body>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
   <div class="blob w-96 h-96 bg-purple-800/18 top-[-80px] left-[-80px]" style="animation:blobFloat 14s ease-in-out infinite;"></div>
   <div class="blob w-72 h-72 bg-violet-600/12 bottom-[10%] right-[-60px]" style="animation:blobFloat 18s ease-in-out 5s infinite;"></div>
 
@@ -606,6 +663,24 @@
       phoneInput.value = '';
       phoneInput.focus();
     });
+  </script>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const icon = button && button.querySelector('i');
+      const apply = (theme) => {
+        root.setAttribute('data-theme', theme);
+        if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        if (button) button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        try { localStorage.setItem('luka-pair-theme', theme); } catch (_) {}
+      };
+      if (button) {
+        apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        button.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+      }
+    })();
   </script>
 </body>
 </html>
