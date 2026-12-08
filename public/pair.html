@@ -650,5 +650,47 @@ body.dark .input-field{color:var(--ui-text)!important}
  if(btn)btn.addEventListener('click',function(){document.body.classList.toggle('dark');localStorage.setItem(key,document.body.classList.contains('dark')?'dark':'light');paint();});
 })();
 </script>
+
+<style id="luka-royal-purple-white-theme">
+/* Visual-only palette: Royal Purple, Soft Lavender, White and Midnight */
+:root {
+  --ui-bg: #f7f3ff;
+  --ui-surface: #ffffff;
+  --ui-text: #211a2e;
+  --ui-muted: #71677f;
+  --ui-purple: #6d28d9;
+  --ui-purple-dark: #5b21b6;
+  --ui-shadow-dark: #ded7e9;
+  --ui-shadow-light: #ffffff;
+}
+body {
+  background: linear-gradient(115deg, #6d28d9 0%, #e9d5ff 36%, #ffffff 100%) !important;
+  background-attachment: fixed !important;
+}
+.nav-glass {
+  background: rgba(255,255,255,.84) !important;
+  border-bottom-color: rgba(109,40,217,.12) !important;
+}
+body.dark {
+  --ui-bg: #111018;
+  --ui-surface: #171421;
+  --ui-text: #f7f3ff;
+  --ui-muted: #aaa1bb;
+  --ui-purple: #a78bfa;
+  --ui-purple-dark: #c4b5fd;
+  --ui-shadow-dark: #08070d;
+  --ui-shadow-light: #1d1928;
+  background: linear-gradient(115deg, #3b167a 0%, #1b1528 46%, #111018 100%) !important;
+  background-attachment: fixed !important;
+}
+body.dark .nav-glass {
+  background: rgba(23,20,33,.88) !important;
+  border-color: rgba(255,255,255,.06) !important;
+}
+body.dark .card, body.dark .feature-card {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+}
+</style>
 </body>
 </html>
