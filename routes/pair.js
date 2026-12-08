@@ -1,215 +1,256 @@
-const { giftedId, removeFile } = require('../luka');
-const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER } = require('../config');
-const { isConfigured, saveSession } = require('../luka/sessionStore');
-const zlib = require('zlib');
+const { 
+    pantherId,
+    removeFile,
+    sendConnectedMessage
+} = require('../panther');
+const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
 const express = require('express');
+const zlib = require('zlib');
 const fs = require('fs');
 const path = require('path');
-const pino = require('pino');
-const { sendButtons } = require('gifted-btns');
+let router = express.Router();
+const pino = require("pino");
 const {
-    default: giftedConnect,
+    default: pantherConnect,
     useMultiFileAuthState,
     delay,
-    fetchLatestBaileysVersion,
     makeCacheableSignalKeyStore,
+    jidNormalizedUser,
     Browsers
-} = require('@whiskeysockets/baileys');
+} = require("@whiskeysockets/baileys");
 
-const router = express.Router();
-const sessionDir = path.join(__dirname, 'session');
+const sessionDir = path.join(__dirname, "session");
+// Keep the known-compatible WhatsApp Web version used by the working
+// reference pairing flow. Fetching a newer upstream version can mismatch the
+// installed Baileys protocol definitions and produce rejected codes.
+const WA_WEB_VERSION = [2, 3000, 1056653580];
+
+// Cleanup stale session dirs older than 10 minutes on startup
+try {
+    if (fs.existsSync(sessionDir)) {
+        const cutoff = Date.now() - 10 * 60 * 1000;
+        for (const entry of fs.readdirSync(sessionDir)) {
+            try {
+                const p = path.join(sessionDir, entry);
+                if (fs.statSync(p).isDirectory() && fs.statSync(p).mtimeMs < cutoff) {
+                    fs.rmSync(p, { recursive: true, force: true });
+                }
+            } catch (_) {}
+        }
+    }
+} catch (_) {}
 
 router.get('/', async (req, res) => {
-    const id = giftedId();
-    const num = String(req.query.number || '').replace(/\D/g, '');
-    const sessionType = String(req.query.type || 'short').toLowerCase() === 'long' ? 'long' : 'short';
-    const authDir = path.join(sessionDir, id);
-    const logger = pino({ level: 'silent' });
+    const id = pantherId();
+    let num = String(req.query.number || '')
+        .replace(/[\s\-().+]/g, '')
+        .replace(/[^0-9]/g, '')
+        .replace(/^00/, '');
+    const bot = String(req.query.bot || 'ultra').toLowerCase() === 'panther' ? 'panther' : 'ultra';
+    const sessionPrefix = bot === 'panther' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
     let responseSent = false;
-    let pairingCodeSent = false;
-    let reconnecting = false;
-    let finished = false;
-    let sessionProcessing = false;
-    let socket = null;
-    let reconnectCount = 0;
-    const MAX_RECONNECTS = 12;
+    let sessionCleanedUp = false;
+    let pairingDone = false;
+    let pairingRequested = false;
+    let lastCredsSave = Promise.resolve();
+    let sessionHandled = false;
+    let reconnects = 0;
+    const MAX_RECONNECTS = 5;
 
-    const sendHttp = (status, body) => {
-        if (!responseSent && !res.headersSent && !res.destroyed) {
-            responseSent = true;
-            res.status(status).json(body);
-        }
-    };
-
-    async function cleanup() {
-        if (finished) return;
-        finished = true;
-        try { if (socket?.ws && socket.ws.readyState !== 3) socket.ws.close(); } catch (_) {}
-        try { await removeFile(authDir); } catch (_) {}
+    if (!/^\d{6,15}$/.test(num) || num.startsWith('0')) {
+        return res.status(400).json({
+            code: 'Invalid WhatsApp number. Use the country code and digits only, for example 254712345678.'
+        });
     }
 
-    async function deliverSession(sock) {
-        if (sessionProcessing || finished) return;
-        sessionProcessing = true;
-        try {
-            // Wait for Baileys to persist the registered credentials before reading them.
-            let sessionData = null;
-            for (let i = 0; i < 30 && !sessionData; i++) {
-                try {
-                    const credsPath = path.join(authDir, 'creds.json');
-                    if (fs.existsSync(credsPath)) {
-                        const data = fs.readFileSync(credsPath);
-                        if (data.length > 50) {
-                            const creds = JSON.parse(data.toString('utf8'));
-                            if (creds.registered) sessionData = data;
-                        }
-                    }
-                } catch (_) {}
-                if (!sessionData) await delay(2000);
-            }
-
-            if (!sessionData) {
-                console.error(`[pair:${id}] Connection opened but registered creds were not saved.`);
-                return;
-            }
-
-            const fullSession = SESSION_PREFIX + zlib.gzipSync(sessionData).toString('base64');
-            let sessionText = fullSession;
-
-            if (sessionType === 'short' && isConfigured()) {
-                const shortId = await saveSession(fullSession);
-                sessionText = `${SESSION_PREFIX}${shortId}`;
-            }
-
-            const buttons = [
-                { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: sessionText }) },
-                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
-                { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
-            ];
-
-            const jid = sock.user?.id;
-            if (!jid) throw new Error('WhatsApp connected but user JID is missing');
-
-            let sent = false;
-            for (let attempt = 1; attempt <= 5 && !sent; attempt++) {
-                try {
-                    await sendButtons(sock, jid, {
-                        title: '',
-                        text: `*SESSION ID ✅*\n\n${sessionText}`,
-                        footer: MSG_FOOTER,
-                        buttons
-                    });
-                    sent = true;
-                    console.log(`[pair:${id}] Session delivered successfully.`);
-                } catch (err) {
-                    console.error(`[pair:${id}] Session send attempt ${attempt} failed: ${err.message}`);
-                    if (attempt < 5) await delay(3000);
-                }
-            }
-            if (!sent) throw new Error('Could not send session to the linked WhatsApp account');
-        } catch (err) {
-            console.error(`[pair:${id}] Session processing failed: ${err.stack || err.message}`);
-        } finally {
-            await delay(1500);
-            await cleanup();
+    async function cleanUpSession() {
+        if (!sessionCleanedUp) {
+            sessionCleanedUp = true;
+            try { await removeFile(path.join(sessionDir, id)); } catch (_) {}
         }
     }
 
-    async function startSocket() {
-        if (finished) return;
-        let state, saveCreds;
+    async function PANTHER_PAIR_CODE() {
+        const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
+
+        let Panther;
         try {
-            ({ state, saveCreds } = await useMultiFileAuthState(authDir));
-            const { version } = await fetchLatestBaileysVersion();
-            const sock = giftedConnect({
-                version,
+            const pinoLogger = pino({ level: "fatal" }).child({ level: "fatal" });
+            Panther = pantherConnect({
+                version: WA_WEB_VERSION,
                 auth: {
                     creds: state.creds,
-                    keys: makeCacheableSignalKeyStore(state.keys, logger)
+                    keys: makeCacheableSignalKeyStore(state.keys, pinoLogger),
                 },
                 printQRInTerminal: false,
-                logger,
-                browser: Browsers.macOS('Safari'),
+                logger: pinoLogger,
+                browser: Browsers.ubuntu("Chrome"),
                 syncFullHistory: false,
                 generateHighQualityLinkPreview: true,
                 shouldIgnoreJid: jid => !!jid?.endsWith('@g.us'),
                 getMessage: async () => undefined,
                 markOnlineOnConnect: true,
                 connectTimeoutMs: 60000,
-                keepAliveIntervalMs: 30000
+                keepAliveIntervalMs: 30000,
+                defaultQueryTimeoutMs: 60000
             });
-            socket = sock;
-
-            sock.ev.on('creds.update', () => {
-                saveCreds().catch(err => console.error(`[pair:${id}] Credential save failed: ${err.message}`));
-            });
-
-            sock.ev.on('connection.update', async update => {
-                const { connection, lastDisconnect } = update;
-                const statusCode = lastDisconnect?.error?.output?.statusCode;
-
-                if (connection === 'open') {
-                    console.log(`[pair:${id}] WhatsApp connection opened.`);
-                    try { if (GC_JID) await sock.groupAcceptInvite(GC_JID); } catch (err) {
-                        console.log(`[pair:${id}] Optional group join skipped: ${err.message}`);
-                    }
-                    await deliverSession(sock);
-                    return;
-                }
-
-                if (connection === 'close' && !finished) {
-                    console.log(`[pair:${id}] Connection closed. Status: ${statusCode || 'unknown'}`);
-                    if (statusCode === 401 || reconnectCount >= MAX_RECONNECTS) {
-                        sendHttp(400, { code: 'Pairing failed. Please request a new code.' });
-                        await cleanup();
-                        return;
-                    }
-                    if (reconnecting) return;
-                    reconnecting = true;
-                    reconnectCount++;
-                    try {
-                        // 515 is WhatsApp's normal restart-required response after pairing.
-                        await delay(statusCode === 515 ? 1500 : 4000);
-                        await startSocket();
-                    } catch (err) {
-                        console.error(`[pair:${id}] Reconnect failed: ${err.message}`);
-                        sendHttp(500, { code: 'Connection failed. Please try again.' });
-                        await cleanup();
-                    } finally {
-                        reconnecting = false;
-                    }
-                }
-            });
-
-            if (!state.creds.registered && !pairingCodeSent) {
-                await delay(1500);
-                const code = await sock.requestPairingCode(num);
-                pairingCodeSent = true;
-                console.log(`[pair:${id}] Pairing code generated.`);
-                sendHttp(200, {
-                    code,
-                    fallback: sessionType === 'short' && !isConfigured()
-                });
-            } else if (state.creds.registered) {
-                console.log(`[pair:${id}] Registered credentials found; waiting for connection.`);
-            }
         } catch (err) {
-            console.error(`[pair:${id}] Socket startup failed: ${err.stack || err.message}`);
-            if (!pairingCodeSent) sendHttp(500, { code: 'Failed to generate pairing code. Check server logs.' });
-            await cleanup();
+            console.error(`[pair:${id}] pantherConnect failed:`, err.message);
+            if (!responseSent && !res.headersSent) {
+                res.status(500).json({ code: "Service is Currently Unavailable" });
+                responseSent = true;
+            }
+            await cleanUpSession();
+            return;
+        }
+
+        Panther.ev.on('creds.update', () => {
+            lastCredsSave = saveCreds().catch((err) => {
+                console.error(`[pair:${id}] Credential save failed:`, err.message);
+            });
+        });
+
+        Panther.ev.on("connection.update", async (s) => {
+            const { connection, lastDisconnect, qr } = s;
+            const statusCode = lastDisconnect?.error?.output?.statusCode;
+
+            // WhatsApp emits the first QR reference when the socket is ready
+            // for a pairing-code request. Requesting earlier can produce a
+            // code that the phone rejects as expired or invalid.
+            if (qr && !pairingRequested && !Panther.authState.creds.registered) {
+                pairingRequested = true;
+                try {
+                    const code = await Panther.requestPairingCode(num);
+                    if (!code) throw new Error('WhatsApp returned an empty pairing code');
+                    console.log(`[pair:${id}] Got code: ${code}`);
+                    if (!responseSent && !res.headersSent) {
+                        res.json({ code: code });
+                        responseSent = true;
+                    }
+                } catch (codeErr) {
+                    console.error(`[pair:${id}] requestPairingCode error:`, codeErr.message);
+                    if (!responseSent && !res.headersSent) {
+                        res.status(502).json({
+                            code: "Failed to generate pairing code",
+                            message: codeErr.message
+                        });
+                        responseSent = true;
+                    }
+                    await cleanUpSession();
+                }
+            }
+
+            if (connection === "open") {
+                pairingDone = true;
+                if (sessionHandled) return;
+                sessionHandled = true;
+                try {
+                    // Strip the ":device" suffix so the message goes to the
+                    // user's own chat, falling back to the number they typed.
+                    const rawId = Panther.user?.id;
+                    const ownerJid = rawId ? jidNormalizedUser(rawId) : `${num}@s.whatsapp.net`;
+
+                    // Give the fresh socket time to finish its post-login
+                    // handshake; sending the instant it opens often fails.
+                    await delay(4000);
+
+                    try {
+                        await sendConnectedMessage(Panther, ownerJid, { repo: BOT_REPO, channel: WA_CHANNEL, host: HOST_LINK, footer: MSG_FOOTER });
+                    } catch (connectionMsgError) {
+                        console.error(`[pair:${id}] Connection message failed:`, connectionMsgError.message);
+                    }
+
+                    await delay(1500);
+                    await saveCreds();
+                    await lastCredsSave;
+
+                    let sessionData = null;
+                    let attempts = 0;
+                    while (attempts < 15 && !sessionData) {
+                        try {
+                            const credsPath = path.join(sessionDir, id, "creds.json");
+                            if (fs.existsSync(credsPath)) {
+                                const data = fs.readFileSync(credsPath);
+                                if (data && data.length > 100) { sessionData = data; break; }
+                            }
+                            await delay(8000);
+                        } catch (_) { await delay(2000); }
+                        attempts++;
+                    }
+
+                    if (!sessionData) { await cleanUpSession(); return; }
+
+                    // Match the reference pairing implementation: the
+                    // session is the complete creds.json encoded as base64
+                    // with the GuruTech prefix. Keep the prefix in config so
+                    // every generated ID starts with GURU~.
+                    // Gzip-compressed session, text-encoded so it can be sent as a message.
+                    const sessionId = sessionPrefix + zlib.gzipSync(sessionData, { level: 9 }).toString('base64');
+
+                    let sessionSent = false, sendAttempts = 0;
+                    while (sendAttempts < 5 && !sessionSent) {
+                        try {
+                            await Panther.sendMessage(ownerJid, { text: sessionId });
+                            sessionSent = true;
+                            console.log(`[pair:${id}] Session sent successfully`);
+                        } catch (sendError) {
+                            console.error(`[pair:${id}] Send attempt ${sendAttempts + 1} failed:`, sendError.message);
+                            sendAttempts++;
+                            if (sendAttempts < 5) await delay(3000);
+                        }
+                    }
+
+                    try { await Panther.groupAcceptInvite(GC_JID); } catch (groupError) {
+                        console.error(`[pair:${id}] Group join skipped:`, groupError.message);
+                    }
+
+                    await delay(3000);
+                    try { await Panther.ws.close(); } catch (_) {}
+                } catch (sessionError) {
+                    console.error(`[pair:${id}] Session processing error:`, sessionError.message);
+                } finally {
+                    await cleanUpSession();
+                }
+
+            } else if (connection === "close") {
+                // Never silently replace a pairing socket after the code was
+                // sent. A replacement socket creates a new code while the
+                // browser still displays the old one, which WhatsApp rejects
+                // as expired or invalid. Ask the user to request a fresh code.
+                const registered = !!Panther.authState.creds.registered;
+                const loggedOut = statusCode === 401;
+                if (!sessionHandled && !loggedOut && (statusCode === 515 || registered) && reconnects < MAX_RECONNECTS) {
+                    // 515 = WhatsApp accepted the pairing and wants a restart.
+                    // Any other close after the phone linked is treated the
+                    // same way, so the session dir is not deleted before the
+                    // "connected" message and session ID are sent.
+                    reconnects++;
+                    await lastCredsSave;
+                    console.log(`[pair:${id}] Closed (${statusCode || 'unknown'}) after pairing; reconnect ${reconnects}/${MAX_RECONNECTS}.`);
+                    await delay(1000);
+                    return PANTHER_PAIR_CODE();
+                }
+                if (sessionHandled) return; // open handler cleans up itself
+                if (!pairingDone) {
+                    console.warn(`[pair:${id}] Pairing socket closed (${statusCode || 'unknown'}); request a fresh code.`);
+                }
+                await cleanUpSession();
+            }
+        });
+
+        if (Panther.authState.creds.registered) {
+            console.log(`[pair:${id}] Creds already registered — awaiting reconnect/open`);
         }
     }
 
-    if (num.length < 10 || num.length > 15) {
-        return res.status(400).json({ code: 'Enter a valid phone number.' });
-    }
-
     try {
-        await startSocket();
-    } catch (err) {
-        console.error(`[pair:${id}] Pair route failed: ${err.message}`);
-        sendHttp(500, { code: 'Pairing service error.' });
-        await cleanup();
+        await PANTHER_PAIR_CODE();
+    } catch (finalError) {
+        console.error(`[pair:${id}] Final error:`, finalError.message);
+        await cleanUpSession();
+        if (!responseSent && !res.headersSent) {
+            res.status(500).json({ code: "Service Error" });
+        }
     }
 });
 
