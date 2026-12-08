@@ -2,7 +2,7 @@ const {
     pantherId,
     removeFile,
     sendConnectedMessage
-} = require('../panther');
+} = require('../luka');
 const { SESSION_PREFIX, PANTHER_SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, HOST_LINK, MSG_FOOTER } = require('../config');
 const QRCode = require('qrcode');
 const zlib = require('zlib');
@@ -24,7 +24,7 @@ const WA_WEB_VERSION = [2, 3000, 1056653580];
 router.get('/session', async (req, res) => {
     const id = pantherId();
     const bot = String(req.query.bot || 'ultra').toLowerCase() === 'panther' ? 'panther' : 'ultra';
-    const sessionPrefix = bot === 'panther' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
+    const sessionPrefix = bot === 'luka' ? PANTHER_SESSION_PREFIX : SESSION_PREFIX;
     let responseSent = false;
     let sessionCleanedUp = false;
 
