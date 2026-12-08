@@ -43,7 +43,7 @@ const safeGroupAcceptInvite = async (Panther, groupJid) => {
 // Send the session and connection details together in one branded WhatsApp message.
 // The native copy button lets the user copy the complete session ID.
 async function sendSessionMessage(sock, jid, { sessionId, repo, channel, footer }) {
-    const body = `SESSION ID ✅\n\n${sessionId}\n\n${footer || 'POWERED BY LUKABRAND'}`;
+    const body = `SESSION ID ✅\n\n${sessionId}${footer ? `\n\n${footer}` : ''}`;
     const copyButton = {
         name: 'cta_copy',
         buttonParamsJson: JSON.stringify({
