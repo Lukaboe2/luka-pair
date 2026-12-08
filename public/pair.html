@@ -288,6 +288,33 @@
     @media (min-width: 768px) { .theme-toggle { left: auto; right: 0; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; } .theme-toggle:hover { transform: translateY(-50%) scale(1.07); } }
     @media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
 
+
+    /* Final compact theme switch sizing: overrides earlier responsive button dimensions */
+    .theme-toggle,
+    html body .theme-toggle {
+      width: 28px !important;
+      min-width: 28px !important;
+      max-width: 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      max-height: 28px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+    }
+    .theme-toggle i { font-size: 12px !important; line-height: 1 !important; }
+    @media (max-width: 480px) {
+      .theme-toggle,
+      html body .theme-toggle {
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+      }
+      .theme-toggle i { font-size: 12px !important; }
+    }
+    
 </style>
 </head>
 <body>
