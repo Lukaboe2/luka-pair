@@ -1,17 +1,16 @@
 {
-  "name": "luka-pair",
+  "name": "pantherr-x-ultra-session",
   "main": "./index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "stop": "pm2 stop giftedsess",
-    "restart": "pm2 restart giftedsess"
+    "dev": "node index.js"
   },
-  "author": "LUKABRAND",
+  "author": "GuruhTech",
   "license": "MIT",
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:baileys@6.7.21",
-    "compression": "^1.8.1",
+    "@whiskeysockets/baileys": "7.0.2",
+    "body-parser": "*",
     "dotenv": "*",
     "express": "*",
     "gifted-btns": "*",
@@ -19,7 +18,9 @@
     "path": "*",
     "pg": "*",
     "pino": "*",
-    "pm2": "*",
     "qrcode": "*"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
